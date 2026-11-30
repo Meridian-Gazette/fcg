@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IT pro začátečníky – 7 témat do hloubky</title>
+<title>IT pro začátečníky – témata do hloubky</title>
 <style>
   :root {
     --paper: #ffffff;
@@ -115,7 +115,7 @@
 <main>
 
 <header>
-  <h1>IT pro začátečníky – 7 témat do hloubky</h1>
+  <h1>IT pro začátečníky – témata do hloubky</h1>
   <p>Učební text pro 11leté na gymnáziu (umělecký obor). U každého tématu: co to je, příklad ze života,
   <strong>proč to vůbec existuje</strong> a <strong>co by se stalo, kdyby to neexistovalo</strong>.</p>
 </header>
@@ -123,6 +123,7 @@
 <nav class="toc">
   <strong>Obsah</strong>
   <ol>
+    <li><a href="#data">Data, informace, bity a bajty</a></li>
     <li><a href="#rozliseni">Rozlišení monitoru</a></li>
     <li><a href="#periferie">Periferie</a></li>
     <li><a href="#konzole">Herní konzole</a></li>
@@ -130,6 +131,7 @@
     <li><a href="#interface">Interface (rozhraní)</a></li>
     <li><a href="#komprese">Komprimace dat – ztrátová vs. bezztrátová</a></li>
     <li><a href="#soustavy">Číselné soustavy – dvojková, desítková, šestnáctková</a></li>
+    <li><a href="#excel">Excel – hromadné zpracování dat</a></li>
     <li><a href="#shrnuti">Shrnutí na jednu stránku</a></li>
   </ol>
 </nav>
@@ -141,7 +143,95 @@ je vlastně odpověď na otázku: <em>„Jak se to převádí na 1 a 0 a zpátky
 <strong>bit</strong>. Osm bitů pohromadě je <strong>bajt</strong> (byte).</p>
 
 <!-- ============================================================ -->
-<h2 id="rozliseni">1. Rozlišení monitoru <small>Kolik „puntíků“ má obrazovka</small></h2>
+<h2 id="data">1. Data, informace, bity a bajty <small>Co počítač vlastně zpracovává</small></h2>
+
+<h3>Počítač je stroj na zpracování dat</h3>
+<p>To je ta nejkratší definice, která existuje. Vezme data, něco s nimi udělá (sečte, seřadí, překreslí, pošle) a vydá
+jiná data. Nic jiného neumí. Takže se musíme zeptat: <strong>co jsou data?</strong></p>
+
+<h3>Data vs. informace – v čem je rozdíl</h3>
+<div class="scroll">
+<table>
+  <tr><th></th><th>Data</th><th>Informace</th></tr>
+  <tr><td>Co to je</td><td>údaje, čísla, znaky <strong>bez souvislostí</strong></td><td>data <strong>s kontextem</strong>, tedy s významem</td></tr>
+  <tr><td>Kdo s tím pracuje</td><td>počítač</td><td>člověk</td></tr>
+  <tr><td>Příklad</td><td><code>1603</code></td><td>„Sněžka má 1603 m n. m.“</td></tr>
+  <tr><td>Příklad</td><td><code>11001</code></td><td>„číslo 25 zapsané dvojkově“</td></tr>
+  <tr><td>Příklad</td><td><code>65 104 111 106</code></td><td>„slovo Ahoj v ASCII“</td></tr>
+</table>
+</div>
+<p>Samotné číslo 1603 ti neřekne nic. Může to být výška hory, rok, cena, počet kroků. Teprve když víš, <em>čeho</em> se to
+týká, je z dat informace. Říká se, že informace <strong>snižuje nejednoznačnost</strong>: před ní jsi nevěděl, po ní víš.</p>
+
+<div class="box life"><strong>Příklad ze života</strong>
+<p><strong>Lísteček s číslem 14:25.</strong> Jako data je to jen čas. Když víš, že je to odjezd tvého vlaku, je to informace,
+podle které jednáš. <strong>Telefonní číslo bez jména</strong> jsou data. S jménem je to informace.
+<strong>Noty</strong> pro někoho, kdo neumí číst noty, jsou data (puntíky na linkách). Pro hudebníka jsou informace (melodie).</p>
+</div>
+
+<div class="box why"><strong>Proč ten rozdíl vůbec řešit</strong>
+<p>Protože celý vztah mezi tebou a počítačem je o <strong>převodu tam a zpět</strong>: ty máš informaci (myšlenku, obraz),
+počítač umí jen data (čísla). Něco musí informaci <em>zakódovat</em> do dat a potom data <em>dekódovat</em> zpátky
+na informaci. ASCII, pixely, soustavy, komprese – to všechno jsou způsoby kódování. Když ti to dojde, přestanou být kapitoly
+v této učebnici nesouvisející seznam a stane se z nich jedna věc.</p>
+</div>
+
+<h3>Jak to souvisí s komunikací</h3>
+<p>Úplně stejný řetězec probíhá, když si dva lidé povídají:</p>
+<pre>příprava (myšlenka) → zakódování (do slov) → vysílání (hlas) → PŘENOS (vzduch)
+                                      → příjem (sluch) → dekódování (zpět na myšlenku)</pre>
+<p>Cíl komunikace je <strong>zachování informace</strong>: aby to, co dorazilo, bylo totéž, co bylo odesláno. Všechno, co se
+může pokazit (hluk, špatná výslovnost, jiný jazyk), ničí informaci po cestě. U počítačů je to stejné – jen kódování
+nejsou slova, ale bity, a přenos není vzduch, ale kabel či rádiové vlny. Když si napíšeš zprávu a kamarádovi se zobrazí
+<code>Ţ§¤Řľ</code>, selhalo dekódování: použil jinou tabulku než ty (viz kapitola o ASCII).</p>
+
+<h3>Bit, bajt a předpony – jak se data měří</h3>
+<ul>
+  <li><strong>bit (b)</strong> – nejmenší jednotka. Jedna pozice, kde je 0 nebo 1. Jako jedna žárovka: svítí / nesvítí.</li>
+  <li><strong>bajt (B, byte)</strong> – 8 bitů. Do bajtu se vejde jeden znak z ASCII tabulky. Proto se velikost souborů měří
+  v bajtech, ne v bitech – bajt je „jedno písmeno“.</li>
+</ul>
+<p>Pozor na malé a velké písmeno: <strong>b = bit, B = bajt</strong>. Rozdíl je osminásobný. Rychlost internetu se udává v
+<strong>megabitech</strong> za sekundu (Mb/s), velikost souboru v <strong>megabajtech</strong> (MB). Když máš „100 Mb/s“
+internet, stáhneš za sekundu zhruba 12 MB, ne 100 MB. Na tom se nachytá každý alespoň jednou.</p>
+
+<div class="scroll">
+<table>
+  <tr><th>Předpona</th><th>Kolik</th><th>Něco pro představu</th></tr>
+  <tr><td>1 kB (kilobajt)</td><td>1 000 B</td><td>jedna stránka čistého textu</td></tr>
+  <tr><td>1 MB (megabajt)</td><td>1 000 000 B</td><td>jedna minuta MP3, kniha bez obrázků</td></tr>
+  <tr><td>1 GB (gigabajt)</td><td>1 000 000 000 B</td><td>asi 300 fotek z telefonu, hodina videa</td></tr>
+  <tr><td>1 TB (terabajt)</td><td>1 000 GB</td><td>běžný disk v počítači</td></tr>
+  <tr><td>1 PB (petabajt)</td><td>1 000 TB</td><td>datacentrum</td></tr>
+</table>
+</div>
+<p>Vždycky o <strong>tři nuly víc</strong>, stejně jako kilometr, megawatt. Jenže počítače počítají dvojkově a 1000 není
+hezké dvojkové číslo. Hezké je <strong>1024</strong> (= 2<sup>10</sup>). Proto existují ještě jednotky
+<strong>kiB, MiB, GiB</strong> („kibibajt“, „mebibajt“), kde 1 kiB = 1024 B. Odtud zmatek: disk, který výrobce prodá jako
+„1 TB“ (= 1000<sup>4</sup> B), ukáže Windows jako „931 GB“, protože Windows počítá po 1024 a jen tomu říká GB.
+Nikdo ti nic neukradl, jen se dvě měřítka pletou dohromady.</p>
+
+<div class="box without"><strong>Co by se stalo bez jednotek a předpon</strong>
+<p>Nešlo by porovnat nic s ničím. „Jak velký je ten film?“ „Hodně.“ Nešlo by se zeptat, jestli se vejde na flashku, jak
+dlouho se bude stahovat, kolik fotek se ještě vejde do telefonu. Jednotka je domluva stejně jako metr nebo kilogram:
+bez ní neexistuje obchod s disky ani tarify na internet.</p>
+</div>
+
+<h3>Soubor, složka, správce souborů</h3>
+<ul>
+  <li><strong>Soubor</strong> = uložená data s názvem. Dokument, fotka, písnička, program. Pro počítač je to jen hromada bajtů;
+  <strong>přípona</strong> (.jpg, .docx, .mp3) říká, <em>jakou tabulkou</em> ty bajty číst.</li>
+  <li><strong>Složka</strong> (adresář) = organizační jednotka. Sama žádná data nenese, jen drží pohromadě soubory a další složky.
+  Jako šanon nebo šuplík.</li>
+  <li><strong>Správce souborů</strong> = program na prohlížení, přesouvání a mazání souborů a složek. Ve Windows „Průzkumník“,
+  na Macu „Finder“.</li>
+</ul>
+<p><strong>Proč složky existují:</strong> z téhož důvodu, proč máš v pokoji skříň a ne hromadu věcí na zemi. Disk s milionem
+souborů bez složek by byl nepoužitelný – a jediný způsob, jak něco najít, by bylo prohledat všechno. (Telefony tě od složek
+částečně odstiňují a místo nich používají hledání a štítky. Složky tam ale pořád jsou, jen schované.)</p>
+
+<!-- ============================================================ -->
+<h2 id="rozliseni">2. Rozlišení monitoru <small>Kolik „puntíků“ má obrazovka</small></h2>
 
 <h3>Co to je</h3>
 <p>Obrazovka není souvislá plocha jako malířské plátno. Je to <strong>mřížka malinkých čtverečků</strong>, kterým se říká
@@ -209,7 +299,7 @@ jen jsou na telefonu ty pixely mnohem menší a hustší. Hustotě se říká <s
 Proto telefon zblízka vypadá dokonale ostře a televize se stejným rozlišením zblízka „kostičkuje“.</p>
 
 <!-- ============================================================ -->
-<h2 id="periferie">2. Periferie <small>Všechno, co je k počítači připojené „zvenku“</small></h2>
+<h2 id="periferie">3. Periferie <small>Všechno, co je k počítači připojené „zvenku“</small></h2>
 
 <h3>Co to je</h3>
 <p>Samotný počítač je v podstatě krabice s procesorem (ten počítá), pamětí a diskem (ty si věci pamatují).
@@ -258,7 +348,7 @@ Když se ti rozbije myš, koupíš myš za dvě stovky, ne nový počítač. Kdy
 nabíječku, klávesnici… Takže periferie nezmizely, jen se některé „nejčastější“ přestěhovaly dovnitř.</p>
 
 <!-- ============================================================ -->
-<h2 id="konzole">3. Herní konzole <small>Počítač, který umí jen jednu věc – ale pořádně</small></h2>
+<h2 id="konzole">4. Herní konzole <small>Počítač, který umí jen jednu věc – ale pořádně</small></h2>
 
 <h3>Co to je</h3>
 <p>Herní konzole (PlayStation, Xbox, Nintendo Switch) je <strong>počítač</strong>. Má procesor, paměť, grafický čip, disk.
@@ -306,7 +396,7 @@ konzole jsou mnohem blíž počítačům než kdysi – PS5 a Xbox mají uvnitř
 (AMD). Hranice se stírá, ale ty čtyři důvody výše platí pořád.</p>
 
 <!-- ============================================================ -->
-<h2 id="ascii">4. ASCII tabulka <small>Jak se z písmena stane číslo</small></h2>
+<h2 id="ascii">5. ASCII tabulka <small>Jak se z písmena stane číslo</small></h2>
 
 <h3>Co to je</h3>
 <p>Řekli jsme si, že počítač umí jen čísla (vlastně jen 1 a 0). Ale ty mu píšeš <strong>písmena</strong>. Někde se tedy
@@ -375,8 +465,22 @@ háčky ve starých emailech). Dnes se používá <strong>Unicode</strong>: obř
 jazyky světa + emoji. Důležité: <strong>prvních 128 znaků Unicode je přesně ASCII</strong>. Stará dohoda nezmizela,
 jen se rozšířila. 😀 má v Unicode číslo 128 512.</p>
 
+<div class="box why"><strong>Pozor: 128, nebo 256 znaků? (aby tě test nezmátl)</strong>
+<p>V sešitě možná máš „ASCII tabulka – 256 znaků“ a tabulku, kde na kódech 128–255 jsou „č, ř, Š, ©, €“. Obojí je svým
+způsobem pravda:</p>
+<ul>
+  <li><strong>Původní ASCII</strong> má 128 znaků (0–127), používá 7 bitů.</li>
+  <li>Protože bajt má 8 bitů, zbylo <strong>dalších 128 míst (128–255)</strong>. Ta si každá země vyplnila po svém – v Česku
+  typicky tabulkou <em>Windows-1250</em>. Téhle verzi se říká <strong>rozšířená ASCII</strong> a má 256 znaků.</li>
+  <li>Problém: horní polovina byla <strong>v každé zemi jiná</strong>. Kód 232 je u nás „č“, v Řecku „θ“, v Rusku „ш“. Přesně proto
+  vznikl Unicode a jeho zápis <strong>UTF-8</strong> (ten máš v sešitě u PSPadu): prvních 128 znaků stejných jako ASCII,
+  všechno ostatní jednoznačně pro celý svět.</li>
+</ul>
+<p>Do testu tedy: „ASCII = 128 znaků, rozšířená ASCII = 256 znaků, UTF-8 = dnešní standard, s ASCII kompatibilní.“</p>
+</div>
+
 <!-- ============================================================ -->
-<h2 id="interface">5. Interface (rozhraní) <small>Domluvené místo, kde se dvě věci potkávají</small></h2>
+<h2 id="interface">6. Interface (rozhraní) <small>Domluvené místo, kde se dvě věci potkávají</small></h2>
 
 <h3>Co to je</h3>
 <p><strong>Interface</strong> (česky <em>rozhraní</em>) je <strong>domluva o tom, jak spolu dvě věci budou mluvit</strong> –
@@ -433,7 +537,7 @@ jak velké, jaké barvy, co se stane po kliknutí – a jestli to člověk pocho
 nikdo si ho nevšimne, protože prostě „funguje“. Špatné rozhraní poznáš podle toho, že u pokladního automatu stojíš a nevíš, kam sáhnout.</p>
 
 <!-- ============================================================ -->
-<h2 id="komprese">6. Komprimace dat <small>Jak zmenšit soubor – a kdy při tom něco ztratíš</small></h2>
+<h2 id="komprese">7. Komprimace dat <small>Jak zmenšit soubor – a kdy při tom něco ztratíš</small></h2>
 
 <h3>Co to je</h3>
 <p><strong>Komprimace</strong> (komprese) = zapsat stejnou informaci <strong>menším počtem bitů</strong>. Existují dva úplně
@@ -526,9 +630,67 @@ detailům, které oko stejně nevidí. Volba druhu komprese je vlastně otázka:
   <li><strong>Nikdy neupravuj a neukládej JPG opakovaně.</strong> Pokaždé ztratíš. Vždycky se vrať k originálu.</li>
   <li>Logo v JPG = špína kolem hran. Logo patří do PNG nebo SVG.</li>
 </ul>
+<p>Drobnost k sešitu: pokud tam máš PNG mezi ztrátovými formáty, je to omyl – <strong>PNG je bezztrátové</strong>
+(proto se hodí na loga). Ztrátové z obrázkových formátů jsou JPG/JPEG a HEIC (ten používá iPhone). Zvuk: MP3 a AAC
+ztrátové, FLAC bezztrátový. Dokument DOCX je ve skutečnosti ZIP archiv s textem uvnitř – tedy bezztrátová komprese.</p>
+
+<h3>Komprimační poměr – jak spočítat, kolik jsme ušetřili</h3>
+<p>Když učitel řekne „komprimační poměr 70 %“, myslí tím: <strong>o kolik procent se soubor zmenšil</strong>. Postup:</p>
+<pre>soubor před kompresí:  189 kB
+soubor po kompresi:     58 kB
+
+1) kolik zbylo:    58 / 189 = 0,307  → zbylo 30,7 % původní velikosti
+2) kolik ubylo:    1 − 0,307 = 0,693 → ušetřili jsme cca 70 %
+
+→ komprimační poměr ≈ 70 %</pre>
+<p>Druhý příklad, ztrátová komprese fotky: před 72 MB, po 2,9 MB. 2,9 / 72 = 0,04, tedy zbyla 4 % a
+<strong>ušetřilo se 96 %</strong>. Všimni si rozdílu: bezztrátová (ZIP) ušetřila 70 %, ztrátová (JPG) 96 %. Přesně to říká tabulka
+nahoře – ztrátová ušetří mnohem víc, ale za cenu toho, že něco zahodí.</p>
+<p>Pozor, „poměr“ se někde udává i obráceně (jako 189 : 58 ≈ 3,3 : 1, tedy „zmenšeno 3,3×“). Oba zápisy říkají totéž.
+V testu použij ten, který používá učitel: procenta, o kolik se zmenšilo.</p>
+
+<h3>Huffmanův strom – jak se přijde na „kratší kódy pro častá písmena“</h3>
+<p>Výše jsme řekli, že bezztrátová komprese dává <strong>častým znakům kratší kód</strong>. Ale kdo rozhodne, jak dlouhý?
+V roce 1952 to vyřešil student David Huffman (jako semestrální práci!) a jeho postup se používá dodnes v ZIPu, JPG i MP3.</p>
+<p>Zjednodušená verze z tvého sešitu: v textu se spočítá, které znaky jsou nejčastější. <strong>16 nejčastějších</strong> dostane
+krátký kód o <strong>4 bitech</strong> (16 = 2<sup>4</sup>, přesně se vejdou). Všechny ostatní dostanou <strong>9 bitů</strong>
+(jeden bit navíc říká „pozor, tohle je ten dlouhý kód“ a pak následuje normální 8bitový ASCII kód). Protože těch 16 častých
+znaků tvoří v běžném textu většinu, průměr vyjde hluboko pod původních 8 bitů na znak.</p>
+<p>Skutečný Huffman je ještě chytřejší: nedělí znaky na dvě skupiny, ale staví <strong>strom</strong>. Vezme dva nejméně časté
+znaky, spojí je do dvojice, tu dvojici bere jako jeden „znak“ s jejich součtem četností, a opakuje, dokud nezbyde jeden kořen.
+Cesta od kořene k písmenu (vlevo = 0, vpravo = 1) je jeho kód. Nejčastější písmena skončí blízko kořene (krátký kód),
+vzácná hluboko (dlouhý kód). Malý příklad:</p>
+<pre>text:  AAAAABBBCD        četnosti: A=5  B=3  C=1  D=1
+
+krok 1: spoj C+D (1+1=2)            krok 2: spoj B+(CD) (3+2=5)     krok 3: spoj A+(BCD)
+
+           ( 10 )
+          0/    \1
+          A    ( 5 )          kódy:  A = 0        (1 bit)   5× → 5 bitů
+              0/   \1                B = 10       (2 bity)  3× → 6 bitů
+              B   ( 2 )              C = 110      (3 bity)  1× → 3 bity
+                 0/   \1             D = 111      (3 bity)  1× → 3 bity
+                 C     D                                   celkem 17 bitů
+
+bez komprese: 10 znaků × 8 bitů = 80 bitů  →  s Huffmanem 17 bitů</pre>
+<p>Důležitý detail: žádný kód není začátkem jiného (0, 10, 110, 111). Díky tomu jde proud bitů <code>0101100111</code> přečíst
+jednoznačně: 0 | 10 | 110 | 0 | 111 = A B C A D. Nepotřebuješ mezery.</p>
+
+<h3>Slabá místa komprese</h3>
+<ul>
+  <li><strong>Výpočetní kapacita.</strong> Zabalení a rozbalení stojí čas a energii procesoru. Proto se video v telefonu
+  přehrává přes speciální čip (jinak by baterie vydržela hodinu) a proto ZIP s tisícovkami souborů chvíli trvá. Komprese
+  <strong>vyměňuje místo za výpočet</strong>. Když je místa dost a procesor slabý, nekomprimuje se.</li>
+  <li><strong>Větší náchylnost k chybám.</strong> V nezkomprimovaném textu zničí jeden špatný bit jedno písmeno. V Huffmanově
+  kódu posune jeden špatný bit <strong>všechno za ním</strong> (přečteš 10 místo 0 a zbytek proudu rozsekáš jinak). Ve videu
+  chybí klíčový snímek a rozsype se celý úsek. Komprimovaná data jsou „hustší“, a proto zranitelnější – proto se u důležitých
+  přenosů ještě přidávají kontrolní součty.</li>
+  <li><strong>Nejde komprimovat donekonečna.</strong> Už zkomprimovaný soubor (JPG, MP4) ZIPem skoro nezmenšíš – opakování
+  a pravidelnosti už z něj zmizely. Náhodná data nejdou zkomprimovat vůbec.</li>
+</ul>
 
 <!-- ============================================================ -->
-<h2 id="soustavy">7. Číselné soustavy <small>Dvojková, desítková, šestnáctková</small></h2>
+<h2 id="soustavy">8. Číselné soustavy <small>Dvojková, desítková, šestnáctková</small></h2>
 
 <h3>Nejdřív to, co už umíš, jen jsi o tom nepřemýšlel</h3>
 <p>Když napíšeš <strong>352</strong>, co to vlastně znamená? <strong>3 stovky + 5 desítek + 2 jednotky.</strong> Každá pozice má
@@ -628,18 +790,128 @@ vůbec – když ti ukáže „352“, nejdřív to z binárky <strong>převedl 
 </div>
 
 <!-- ============================================================ -->
+<h2 id="excel">9. Excel – hromadné zpracování dat <small>Tabulkový procesor: když je čísel moc na kalkulačku</small></h2>
+
+<h3>Co to je</h3>
+<p>Excel (a jeho dvojče Google Tabulky, zdarma v prohlížeči) je <strong>tabulkový procesor</strong>: program na práci s mnoha
+čísly najednou. Hlavní myšlenka je jednoduchá a geniální: <strong>do políčka nemusíš psát výsledek, můžeš napsat, jak se
+má spočítat</strong>. Když pak změníš vstupní čísla, výsledky se přepočítají samy.</p>
+
+<h3>Jak je to poskládané</h3>
+<ul>
+  <li><strong>Sešit</strong> = celý soubor (.xlsx). Jako školní sešit.</li>
+  <li><strong>List</strong> = jedna stránka sešitu (záložky dole). V jednom sešitě jich může být víc: „Leden“, „Únor“…</li>
+  <li><strong>Sloupce</strong> mají písmena (A, B, C… Z, AA, AB…), <strong>řádky</strong> čísla (1, 2, 3…).</li>
+  <li><strong>Buňka</strong> = průsečík sloupce a řádku. Má <strong>adresu</strong>: sloupec + řádek, např. <code>B3</code> = sloupec B, třetí řádek.
+  Přesně jako lodě (A5!) nebo šachy (e4).</li>
+</ul>
+
+<h3>Co kde na obrazovce najdeš</h3>
+<div class="scroll">
+<table>
+  <tr><th>Prvek</th><th>Kde</th><th>K čemu</th></tr>
+  <tr><td><strong>Pole názvu</strong></td><td>vlevo nahoře nad tabulkou</td><td>ukazuje adresu vybrané buňky (např. <code>B3</code>). Můžeš do něj napsat vlastní jméno, třeba <code>DPH</code>, a pak ve vzorcích psát <code>=A1*DPH</code> místo <code>=A1*$F$1</code>.</td></tr>
+  <tr><td><strong>fx</strong></td><td>vedle pole názvu</td><td>průvodce vložením funkce – když nevíš, jak se funkce jmenuje nebo co do ní patří</td></tr>
+  <tr><td><strong>Řádek vzorců</strong></td><td>dlouhý řádek nahoře</td><td>ukazuje <em>skutečný obsah</em> buňky. V buňce vidíš výsledek <code>42</code>, v řádku vzorců <code>=A1+A2</code>.</td></tr>
+  <tr><td><strong>Stavový řádek</strong></td><td>úplně dole</td><td>když označíš několik čísel, ukáže jejich <strong>součet, průměr a počet</strong>, aniž bys cokoli psal. Nejrychlejší kalkulačka v programu.</td></tr>
+</table>
+</div>
+
+<h3>Ovládání, které se vyplatí umět</h3>
+<ul>
+  <li><strong>Enter</strong> potvrdí zadání a skočí <strong>dolů</strong>. <strong>Tab</strong> potvrdí a skočí <strong>doprava</strong>. Když vyplňuješ
+  řádek tabulky, používáš Tab, Tab, Tab, Enter – a Excel tě vrátí na začátek dalšího řádku.</li>
+  <li><strong>Shift + klik</strong> = souvislá oblast: označí všechno od prvního kliknutí po druhé (obdélník).</li>
+  <li><strong>Ctrl + klik</strong> = přidávání kousků: označíš několik buněk, řádků nebo sloupců, které spolu nesousedí.</li>
+  <li><strong>F4</strong> při psaní vzorce přidává dolary do adresy (viz níže). Ušetří ti hledání znaku $ na klávesnici.</li>
+</ul>
+
+<h3>Co může být v buňce</h3>
+<div class="scroll">
+<table>
+  <tr><th>Typ</th><th>Poznáš podle</th><th>Příklad</th><th>Dá se s tím počítat?</th></tr>
+  <tr><td><strong>Číslo</strong></td><td>zarovná se <strong>vpravo</strong></td><td><code>1603</code>, <code>3,5</code>, <code>12. 5. 2026</code> (datum je taky číslo)</td><td>ano</td></tr>
+  <tr><td><strong>Text</strong> (znaky)</td><td>zarovná se <strong>vlevo</strong></td><td><code>Sněžka</code>, <code>Jan Novák</code></td><td>ne</td></tr>
+  <tr><td><strong>Vzorec</strong></td><td>začíná <strong>=</strong></td><td><code>=A1+A2</code>, <code>=SUMA(B2:B20)</code></td><td>ukáže výsledek</td></tr>
+</table>
+</div>
+<p>Zarovnání je skvělá kontrola: když napíšeš číslo a ono se přilepí <strong>vlevo</strong>, Excel ho bere jako text (třeba kvůli
+mezeře navíc nebo tečce místo čárky) a součet vyjde špatně. Tohle je nejčastější chyba v tabulkách vůbec.</p>
+
+<h3>Vzorce a adresy – to nejdůležitější</h3>
+<p>Vzorec se neodkazuje na čísla, ale na <strong>adresy buněk</strong>: <code>=B2*C2</code> znamená „vynásob, co je v B2, tím, co je v C2“.
+Když později změníš B2, výsledek se sám přepočítá. A když vzorec <strong>zkopíruješ dolů</strong> (potažením za růžek buňky),
+Excel adresy <strong>posune</strong>: v dalším řádku bude <code>=B3*C3</code>, pak <code>=B4*C4</code>… Tomu se říká
+<strong>relativní adresa</strong>: „buňka o dvě vlevo“, ne „buňka B2“.</p>
+<p>Jenže někdy chceš, aby se jedna adresa <strong>neposouvala</strong>. Třeba sazba DPH je jednou v buňce F1 a má ji používat každý řádek.
+Napíšeš <code>$F$1</code> – dolar „přibije“ sloupec i řádek. To je <strong>absolutní adresa</strong>.</p>
+<div class="scroll">
+<table>
+  <tr><th>Zápis</th><th>Název</th><th>Při kopírování</th><th>Kdy</th></tr>
+  <tr><td><code>F1</code></td><td>relativní</td><td>posune se sloupec i řádek</td><td>běžné výpočty po řádcích</td></tr>
+  <tr><td><code>$F$1</code></td><td>absolutní</td><td>neposune se nic</td><td>jedna konstanta pro všechny (DPH, kurz, cena za kus)</td></tr>
+  <tr><td><code>$F1</code></td><td>smíšená</td><td>sloupec F zůstane, řádek se posouvá</td><td>násobilka, tabulky „každý s každým“</td></tr>
+  <tr><td><code>F$1</code></td><td>smíšená</td><td>řádek 1 zůstane, sloupec se posouvá</td><td>dtto</td></tr>
+</table>
+</div>
+<p>Pravidlo: <strong>před čím je dolar, to se nehýbe.</strong> Klávesa <strong>F4</strong> ve vzorci přepíná dokola:
+<code>F1</code> → <code>$F$1</code> → <code>F$1</code> → <code>$F1</code> → <code>F1</code>.</p>
+
+<pre>     A           B          C            D
+1  Zboží      Kusů      Cena/ks      Celkem           F1 = 1,21   (DPH)
+2  Pastelky     3         45         =B2*C2*$F$1   →  163,35
+3  Blok         2         89         =B3*C3*$F$1   →  215,38      ← zkopírováno z D2:
+4  Štětec       5         30         =B4*C4*$F$1   →  181,50        B2→B3→B4 se posouvá,
+                                                                    $F$1 zůstává</pre>
+
+<div class="box life"><strong>Příklad ze života</strong>
+<p><strong>Rozpočet na školní výlet.</strong> Sloupec s položkami (vlak, oběd, vstupné), sloupec s cenou za osobu, počet lidí
+v jedné buňce nahoře (absolutní adresa!). Dole <code>=SUMA(...)</code>. Když se dva lidé odhlásí, přepíšeš jedno číslo a celý
+rozpočet se přepočítá. Na papíře bys přepočítával všechno znovu.</p>
+<p><strong>Známky.</strong> Řádek = předmět, buňky = známky, poslední sloupec <code>=PRŮMĚR(B2:H2)</code>. A hned vidíš, kde je
+průměr 1,52 a hrozí „známka ze zápisků“.</p>
+<p><strong>Výtvarný projekt.</strong> Seznam materiálu, ceny ze tří obchodů ve třech sloupcích, <code>=MIN(...)</code> vybere
+nejlevnější, součet řekne, kolik potřebuješ na celý projekt.</p>
+</div>
+
+<div class="box why"><strong>Proč to existuje</strong>
+<p>První tabulkový procesor (VisiCalc, 1979) byl důvod, proč si firmy vůbec začaly kupovat osobní počítače. Do té doby
+účetní počítal tabulky tužkou a když se změnilo jedno číslo, přepočítával hodiny. Excel odděluje <strong>data</strong>
+(čísla ve vstupních buňkách) od <strong>postupu</strong> (vzorce). Změníš data, postup se provede znovu sám. To je přesně to,
+co umí počítač a člověk ne: <strong>udělat tutéž nudnou věc tisíckrát bez chyby</strong>.</p>
+<p>A proč adresy místo čísel? Protože <strong>vzorec s adresami je pravidlo, vzorec s čísly je jednorázový výpočet</strong>.
+<code>=3*45</code> spočítá jednu věc. <code>=B2*C2</code> spočítá cokoli, co do B2 a C2 kdy dáš, a zkopírováno dolů to udělá
+pro tisíc řádků.</p>
+</div>
+
+<div class="box without"><strong>Co by se stalo bez tabulkových procesorů</strong>
+<ul>
+  <li>Každá změna v rozpočtu, rozvrhu, skladu nebo výsledkové listině = ruční přepočet všeho.</li>
+  <li>Malé firmy, školy a spolky by potřebovaly programátora na věci, které si dnes udělá kdokoli za odpoledne.</li>
+  <li>Bez relativních adres by se každý vzorec musel psát ručně pro každý řádek – a kopírování by bylo k ničemu.</li>
+  <li>Bez absolutních adres by se při kopírování „rozjela“ i konstanta – násobil bys cenou z F2, F3, F4, kde nic není, a vyšly nuly.
+  (To je mimochodem přesně chyba, kterou udělá každý začátečník. Když ti po zkopírování vyjdou nuly nebo nesmysly, chybí dolary.)</li>
+</ul>
+</div>
+
+<!-- ============================================================ -->
 <section class="summary" id="shrnuti">
 <h2>Shrnutí na jednu stránku</h2>
 <ul>
+  <li><strong>Data vs. informace:</strong> data jsou čísla bez souvislostí (pro počítač), informace jsou data s kontextem (pro lidi).
+  Bit = 0/1, bajt = 8 bitů = jeden znak. kB/MB/GB po tisících, kiB/MiB po 1024. b je bit, B je bajt.</li>
   <li><strong>Pixel a rozlišení:</strong> obraz rozsekaný na očíslovatelné čtverečky. Víc čtverečků = jemnější obraz, ale víc dat.</li>
   <li><strong>Periferie:</strong> „okénka“, kterými s počítačem mluvíš. Jsou oddělené, aby šly vyměňovat a kombinovat.</li>
   <li><strong>Herní konzole:</strong> počítač na jeden účel. Stejný u všech → tvůrci her vědí, s čím počítat; hráči nic nenastavují.</li>
   <li><strong>ASCII:</strong> domluvená tabulka písmeno ↔ číslo. Bez společné domluvy by si počítače nerozuměly. Unicode ji rozšiřuje na celý svět.</li>
   <li><strong>Interface:</strong> dohoda, jak se dvě věci potkají (zásuvka, USB, tlačítka, API). Umožňuje měnit jednu stranu bez druhé.</li>
   <li><strong>Komprese:</strong> bezztrátová = chytřejší zápis, vše se vrátí. Ztrátová = zahodí, co oko/ucho nevnímá, ale navždy.
-  Originály drž bezztrátově.</li>
+  Originály drž bezztrátově. Komprimační poměr = o kolik % se soubor zmenšil. Huffman: časté znaky krátký kód.
+  Cena komprese: výpočet a citlivost na chyby.</li>
   <li><strong>Soustavy:</strong> binárka, protože drát zná jen „je / není“. Hex, aby to člověk přečetl (1 hex číslice = 4 bity, bajt = 2 hex číslice).
   Desítková jen pro nás.</li>
+  <li><strong>Excel:</strong> sešit → listy → buňky s adresou (B3). Vzorec začíná =, odkazuje na adresy, ne na čísla.
+  Relativní adresa se při kopírování posouvá, absolutní ($F$1) ne. Dolar = F4.</li>
 </ul>
 <p>A ta jedna nit, co tím vším prochází: <strong>všechno v počítači je číslo zapsané v jedničkách a nulách</strong>, a většina
 „IT pojmů“ je jen domluva, jak něco lidského (obraz, text, barvu, zvuk) na ta čísla převést – a jak se na té domluvě shodnout
