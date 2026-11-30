@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IT pro začátečníky – 7 témat do hloubky</title>
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #1c2230;
+    --muted: #5b6577;
+    --line: #d7dde8;
+    --grid: #e9eef6;
+    --accent: #1f4fd8;
+    --accent-soft: #e8eefc;
+    --warn: #b23a2a;
+    --warn-soft: #fbe9e5;
+    --ok: #1d7a4a;
+    --ok-soft: #e4f5ec;
+    --code-bg: #f3f5f9;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #151923; --ink: #e6e9f0; --muted: #9aa4b8; --line: #2d3545;
+      --grid: #1b2130; --accent: #7ea2ff; --accent-soft: #1e2a4a; --warn: #ff8a76;
+      --warn-soft: #3a1f1b; --ok: #5fcf8f; --ok-soft: #173326; --code-bg: #1e2433;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #151923; --ink: #e6e9f0; --muted: #9aa4b8; --line: #2d3545;
+    --grid: #1b2130; --accent: #7ea2ff; --accent-soft: #1e2a4a; --warn: #ff8a76;
+    --warn-soft: #3a1f1b; --ok: #5fcf8f; --ok-soft: #173326; --code-bg: #1e2433;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: 12px; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  main { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; }
+  header { border-left: 6px solid var(--accent); padding-left: 18px; margin-bottom: 36px; }
+  h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  nav.toc {
+    background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px 18px; margin-bottom: 40px;
+  }
+  nav.toc ol { margin: 6px 0 0; padding-left: 22px; }
+  nav.toc li { margin: 3px 0; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  h2 {
+    font-size: 1.5rem; margin: 56px 0 14px; padding-bottom: 6px;
+    border-bottom: 2px solid var(--line);
+  }
+  h2 small { display: block; font-size: 0.95rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  h3 { font-size: 1.1rem; margin: 26px 0 8px; color: var(--accent); }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px; padding-left: 24px; }
+  li { margin: 4px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 18px; background: var(--paper); }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; background: var(--accent-soft); }
+  .scroll { overflow-x: auto; }
+  pre, code { font-family: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.93em; }
+  pre {
+    background: var(--code-bg); padding: 12px 14px; border-radius: 6px;
+    overflow-x: auto; margin: 10px 0 16px; line-height: 1.5;
+  }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre code { background: none; padding: 0; }
+  .box { border-left: 4px solid; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 16px 0 20px; }
+  .box p:last-child { margin-bottom: 0; }
+  .box strong:first-child { display: block; margin-bottom: 4px; }
+  .why  { background: var(--accent-soft); border-color: var(--accent); }
+  .without { background: var(--warn-soft); border-color: var(--warn); }
+  .life { background: var(--ok-soft); border-color: var(--ok); }
+  .try {
+    background: var(--code-bg); border: 1px dashed var(--line); border-radius: 8px;
+    padding: 14px 16px; margin: 18px 0 22px;
+  }
+  .try label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .try input {
+    font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--paper); color: var(--ink); width: 100%; max-width: 260px;
+  }
+  .try output { display: block; margin-top: 8px; font-family: Menlo, Consolas, monospace; white-space: pre-wrap; }
+  .pix {
+    display: grid; gap: 2px; width: max-content; margin: 10px 0 14px;
+    background: var(--line); padding: 2px; border-radius: 4px;
+  }
+  .pix span { width: 18px; height: 18px; background: var(--paper); display: block; }
+  .pix span.on { background: var(--ink); }
+  .summary { margin-top: 60px; padding: 18px 20px; border: 2px solid var(--accent); border-radius: 10px; }
+  .summary h2 { margin-top: 0; border: none; font-size: 1.3rem; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 520px) { body { font-size: 16px; } h1 { font-size: 1.6rem; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>IT pro začátečníky – 7 témat do hloubky</h1>
+  <p>Učební text pro 11leté na gymnáziu (umělecký obor). U každého tématu: co to je, příklad ze života,
+  <strong>proč to vůbec existuje</strong> a <strong>co by se stalo, kdyby to neexistovalo</strong>.</p>
+</header>
+
+<nav class="toc">
+  <strong>Obsah</strong>
+  <ol>
+    <li><a href="#rozliseni">Rozlišení monitoru</a></li>
+    <li><a href="#periferie">Periferie</a></li>
+    <li><a href="#konzole">Herní konzole</a></li>
+    <li><a href="#ascii">ASCII tabulka</a></li>
+    <li><a href="#interface">Interface (rozhraní)</a></li>
+    <li><a href="#komprese">Komprimace dat – ztrátová vs. bezztrátová</a></li>
+    <li><a href="#soustavy">Číselné soustavy – dvojková, desítková, šestnáctková</a></li>
+    <li><a href="#shrnuti">Shrnutí na jednu stránku</a></li>
+  </ol>
+</nav>
+
+<p class="box life"><strong>Jedna věc, kterou potřebuješ vědět předem</strong>
+Počítač neumí nic jiného než pracovat s <strong>dvěma stavy</strong>: je proud / není proud, zapnuto / vypnuto, 1 / 0.
+Všechno ostatní – obrázky, písmena, hudba, hry – se musí nějak „přeložit“ do jedniček a nul. Skoro každé téma níže
+je vlastně odpověď na otázku: <em>„Jak se to převádí na 1 a 0 a zpátky?“</em> Jedna taková 1 nebo 0 se jmenuje
+<strong>bit</strong>. Osm bitů pohromadě je <strong>bajt</strong> (byte).</p>
+
+<!-- ============================================================ -->
+<h2 id="rozliseni">1. Rozlišení monitoru <small>Kolik „puntíků“ má obrazovka</small></h2>
+
+<h3>Co to je</h3>
+<p>Obrazovka není souvislá plocha jako malířské plátno. Je to <strong>mřížka malinkých čtverečků</strong>, kterým se říká
+<strong>pixely</strong> (z anglického <em>picture element</em>, „obrazový prvek“). Každý pixel umí svítit jednou barvou.
+Když se na obrazovku podíváš z dálky, čtverečky splynou a vidíš plynulý obraz. Když se podíváš lupou, uvidíš mřížku.</p>
+
+<p><strong>Rozlišení</strong> je prostě počet těch čtverečků: kolik jich je <strong>na šířku × kolik na výšku</strong>.</p>
+
+<div class="scroll">
+<table>
+  <tr><th>Název</th><th>Rozlišení</th><th>Celkem pixelů</th><th>Kde to potkáš</th></tr>
+  <tr><td>HD</td><td>1280 × 720</td><td>cca 0,9 milionu</td><td>starší telefony, levné projektory</td></tr>
+  <tr><td>Full HD</td><td>1920 × 1080</td><td>cca 2 miliony</td><td>většina notebooků a monitorů</td></tr>
+  <tr><td>4K (UHD)</td><td>3840 × 2160</td><td>cca 8 milionů</td><td>moderní televize</td></tr>
+</table>
+</div>
+
+<p>Všimni si: 4K má dvojnásobek pixelů na šířku i na výšku oproti Full HD, takže celkem <strong>čtyřnásobek</strong> pixelů.
+Dvakrát víc na šířku krát dvakrát víc na výšku = 4×.</p>
+
+<h3>Takhle vypadá písmeno „A“ v mřížce 5 × 7 pixelů</h3>
+<div class="pix" style="grid-template-columns: repeat(5, 18px);" aria-label="písmeno A z pixelů">
+  <span></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span>
+  <span class="on"></span><span></span><span></span><span></span><span class="on"></span>
+  <span class="on"></span><span></span><span></span><span></span><span class="on"></span>
+  <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+  <span class="on"></span><span></span><span></span><span></span><span class="on"></span>
+  <span class="on"></span><span></span><span></span><span></span><span class="on"></span>
+  <span class="on"></span><span></span><span></span><span></span><span class="on"></span>
+</div>
+<p>Je to hranaté, protože máme málo pixelů. Kdybychom písmeno nakreslili do mřížky 50 × 70, hrany by se zdály hladké.
+Přesně to dělá vyšší rozlišení: <strong>víc čtverečků = jemnější kresba</strong>.</p>
+
+<div class="box life"><strong>Příklad ze života</strong>
+<p><strong>Mozaika</strong> v kostele nebo na nádraží: z dálky obraz svatého, zblízka jednotlivé kamínky. Malé kamínky =
+vysoké rozlišení, velké kamínky = nízké rozlišení.<br>
+<strong>Křížková výšivka</strong> (vyšívání křížky do kanavy): každý křížek je jeden pixel. Jemnější kanava = detailnější vzor.<br>
+<strong>Lego obraz:</strong> portrét z Lego kostiček 48 × 48 poznáš, ale je kostičkovaný. Z 480 × 480 kostiček by vypadal skoro jako fotka.</p>
+</div>
+
+<div class="box why"><strong>Proč to existuje</strong>
+<p>Počítač potřebuje mít obraz <strong>rozsekaný na kousky, které jdou očíslovat</strong>. Každému pixelu dá tři čísla
+(kolik červené, zelené a modré) a tím je obraz popsaný čísly – a čísla už umí uložit, poslat, spočítat.
+Mřížka není technické omezení, kterého by se někdo rád zbavil. Je to <strong>způsob, jak něco tak neurčitého
+jako „obraz“ změnit na něco přesného, s čím jde pracovat</strong>.</p>
+<p>A proč existují různá rozlišení, a ne prostě „to nejvyšší“? Protože víc pixelů = víc čísel = víc práce a víc místa.
+Full HD obrázek má 2 miliony pixelů × 3 barvy = 6 milionů čísel. 4K má 24 milionů. Video má 25–60 takových obrázků
+za vteřinu. Takže vyšší rozlišení znamená dražší počítač, větší baterie, pomalejší internet. Vybírá se kompromis.</p>
+</div>
+
+<div class="box without"><strong>Co by se stalo, kdyby pixely a rozlišení neexistovaly</strong>
+<p>Nešlo by říct, jak velký a jak kvalitní obraz vlastně je. Ten pojem potřebuješ pokaždé, když:</p>
+<ul>
+  <li>chceš <strong>vytisknout fotku na plakát</strong> – fotka z telefonu s malým rozlišením bude na plakátu rozmazaná „kostka“;</li>
+  <li>kreslíš <strong>logo</strong> – musíš vědět, jestli bude na vizitce (málo pixelů stačí) nebo na billboardu;</li>
+  <li>vybíráš <strong>monitor na kreslení</strong> – na malém rozlišení neuvidíš jemné čáry;</li>
+  <li>nahráváš obrázek na web a ptá se tě to: „Chceš zmenšit?“</li>
+</ul>
+<p>Bez pojmu „rozlišení“ by se tohle všechno řešilo pokusem a omylem.</p>
+</div>
+
+<h3>Častý omyl</h3>
+<p>Rozlišení <strong>není velikost monitoru v centimetrech</strong>. Malý telefon může mít stejně pixelů jako velká televize –
+jen jsou na telefonu ty pixely mnohem menší a hustší. Hustotě se říká <strong>PPI</strong> (pixels per inch, pixely na palec).
+Proto telefon zblízka vypadá dokonale ostře a televize se stejným rozlišením zblízka „kostičkuje“.</p>
+
+<!-- ============================================================ -->
+<h2 id="periferie">2. Periferie <small>Všechno, co je k počítači připojené „zvenku“</small></h2>
+
+<h3>Co to je</h3>
+<p>Samotný počítač je v podstatě krabice s procesorem (ten počítá), pamětí a diskem (ty si věci pamatují).
+Tahle krabice <strong>sama o sobě nic neukáže, nic neslyší, nic neumí přijmout</strong>. Všechno, čím s ní člověk mluví,
+jsou <strong>periferie</strong> (z řeckého <em>periferia</em> = okraj, obvod). Jsou „na okraji“ – kolem jádra.</p>
+
+<div class="scroll">
+<table>
+  <tr><th>Druh</th><th>Směr</th><th>Příklady</th></tr>
+  <tr><td><strong>Vstupní</strong> (input)</td><td>člověk → počítač</td><td>klávesnice, myš, mikrofon, webkamera, grafický tablet, skener, touchpad, gamepad</td></tr>
+  <tr><td><strong>Výstupní</strong> (output)</td><td>počítač → člověk</td><td>monitor, reproduktory, sluchátka, tiskárna, projektor</td></tr>
+  <tr><td><strong>Obousměrné</strong></td><td>tam i zpět</td><td>dotyková obrazovka (ukazuje i přijímá dotyk), externí disk, USB flashka, VR brýle</td></tr>
+</table>
+</div>
+
+<div class="box life"><strong>Příklad ze života</strong>
+<p>Představ si <strong>člověka zavřeného v místnosti bez oken a dveří</strong>, který je geniální počtář. Je k ničemu,
+dokud mu neuděláš <strong>okénko, kterým mu podáváš papírky</strong> (vstup) a <strong>druhé okénko, kterým ti vrací
+výsledky</strong> (výstup). Ta okénka jsou periferie. Procesor je ten počtář.</p>
+<p>Nebo <strong>mozek</strong>: sám o sobě je jen v tmavé lebce. Oči, uši, kůže = vstupní periferie. Ruce, hlasivky = výstupní.
+Když ztratíš zrak, mozek funguje stejně, jen přišel o jeden vstup.</p>
+</div>
+
+<div class="box why"><strong>Proč to existuje – proč to není všechno v jedné krabici</strong>
+<p>Protože <strong>různí lidé potřebují různé věci</strong> a bylo by hloupé to všechno nutit všem:</p>
+<ul>
+  <li>Ilustrátorka chce grafický tablet, účetní ho nikdy nepoužije.</li>
+  <li>Hudebník potřebuje dobrý mikrofon a studiová sluchátka, programátor ne.</li>
+  <li>Někdo chce dva monitory, někdo žádný (server v datacentru nemá monitor vůbec, obsluhuje se po síti).</li>
+</ul>
+<p>Oddělením periferií od „jádra“ vzniklo něco jako <strong>stavebnice</strong>: jádro je stejné, obvod si každý poskládá.
+Když se ti rozbije myš, koupíš myš za dvě stovky, ne nový počítač. Když vyjde lepší monitor, vyměníš monitor.</p>
+</div>
+
+<div class="box without"><strong>Co by se stalo, kdyby periferie neexistovaly (tj. všechno bylo napevno v jednom)</strong>
+<ul>
+  <li>Rozbitá klávesnice = vyhodit celý počítač. (Částečně to tak u notebooků je, a proto je oprava drahá.)</li>
+  <li>Nešlo by připojit nic nového, co vznikne až za pět let. VR brýle, 3D tiskárna, MIDI klavír k počítači by prostě „nepasovaly“.</li>
+  <li>Neexistoval by trh s příslušenstvím – každý výrobce by dělal jen svoje uzavřené krabice. Přesně takhle to kdysi
+  bylo a lidé toho měli dost – proto vzniklo USB (viz Interface níže).</li>
+</ul>
+</div>
+
+<h3>K zamyšlení</h3>
+<p>Telefon je zvláštní případ: obrazovka, kamera, mikrofon i reproduktor jsou v jednom těle. Ale i k němu připojuješ sluchátka,
+nabíječku, klávesnici… Takže periferie nezmizely, jen se některé „nejčastější“ přestěhovaly dovnitř.</p>
+
+<!-- ============================================================ -->
+<h2 id="konzole">3. Herní konzole <small>Počítač, který umí jen jednu věc – ale pořádně</small></h2>
+
+<h3>Co to je</h3>
+<p>Herní konzole (PlayStation, Xbox, Nintendo Switch) je <strong>počítač</strong>. Má procesor, paměť, grafický čip, disk.
+Rozdíl proti běžnému počítači je v tom, že je <strong>uzavřená a postavená na jeden účel</strong>:</p>
+<ul>
+  <li>všechny kusy jednoho modelu jsou <strong>úplně stejné</strong> (každý PS5 má stejný hardware),</li>
+  <li>neinstaluješ si na ni, co chceš – hry schvaluje výrobce,</li>
+  <li>ovládá se gamepadem z gauče, ne myší u stolu,</li>
+  <li>nemůžeš ji „vylepšit“ – nevyměníš grafickou kartu.</li>
+</ul>
+
+<div class="box life"><strong>Příklad ze života</strong>
+<p><strong>Kuchyňský robot vs. mixér.</strong> Kuchyňský robot (= počítač) umí šlehat, hníst, strouhat, mixovat – podle nástavce.
+Ale je velký, drahý a než ho nachystáš, chvíli to trvá. Tyčový mixér (= konzole) umí jen mixovat, zato ho vytáhneš
+ze šuplíku a za tři vteřiny mixuješ. Nikdo se neptá, „který je lepší“ – každý je na něco jiného.</p>
+<p><strong>Klavír vs. elektrická kytara.</strong> Na klavír zahraješ skoro cokoli. Kytara je užší, ale pro svůj účel má zvuk,
+který klavír nenapodobí – a umí jít na pódium.</p>
+</div>
+
+<div class="box why"><strong>Proč to existuje – když mám doma počítač, k čemu je konzole?</strong>
+<p><strong>1. Předvídatelnost pro tvůrce her.</strong> Když vývojář dělá hru na počítač, musí počítat s tisíci různých kombinací
+procesorů, grafik a pamětí – hra musí běžet na slabém notebooku i na drahém herním stroji. Na konzoli ví přesně:
+<em>„Každý hráč má úplně stejnou krabici.“</em> Může tedy ze stroje vyždímat maximum, protože přesně ví, co v něm je.</p>
+<p><strong>2. Jednoduchost pro hráče.</strong> Zapneš, vložíš hru, hraješ. Žádné ovladače grafické karty, žádné „minimální
+požadavky“, žádná nastavení. Pro spoustu lidí je tohle hlavní důvod.</p>
+<p><strong>3. Cena.</strong> Konzole se často prodává za cenu blízkou výrobní, nebo dokonce se ztrátou. Výrobce vydělává až na
+hrách (z každé prodané hry dostane podíl). Proto je konzole levnější než herní počítač se stejným výkonem – ale hry na ni
+bývají dražší. Je to obchodní model, ne jen technika.</p>
+<p><strong>4. Obývák.</strong> Konzole je od začátku navržená k televizi a na gauč. Počítač je od začátku navržený ke stolu.</p>
+</div>
+
+<div class="box without"><strong>Co by se stalo, kdyby konzole neexistovaly</strong>
+<ul>
+  <li>Hry by se dělaly jen pro počítače – a tvůrci by museli každou hru ladit na nekonečno konfigurací. Hry by byly buď dražší,
+  nebo méně odladěné.</li>
+  <li>Spousta lidí, kteří nechtějí řešit techniku, by prostě nehrála. Herní průmysl by byl výrazně menší a víc „pro nadšence“.</li>
+  <li>Nevznikly by firmy a styly her, které stojí na konzolích – Nintendo (Mario, Zelda) nikdy nebylo „počítačová“ firma.</li>
+</ul>
+</div>
+
+<h3>Trochu historie, aby to dávalo smysl</h3>
+<p>První konzole (70. a 80. léta, Atari, NES) vznikly v době, kdy domácí počítač byl drahý a složitý. Konzole byla levná krabička
+k televizi s <strong>vyměnitelnými kazetami</strong> (cartridge). To byl chytrý tah: jedno zařízení, nekonečně her. Dnešní
+konzole jsou mnohem blíž počítačům než kdysi – PS5 a Xbox mají uvnitř prakticky počítačové součástky od stejných firem
+(AMD). Hranice se stírá, ale ty čtyři důvody výše platí pořád.</p>
+
+<!-- ============================================================ -->
+<h2 id="ascii">4. ASCII tabulka <small>Jak se z písmena stane číslo</small></h2>
+
+<h3>Co to je</h3>
+<p>Řekli jsme si, že počítač umí jen čísla (vlastně jen 1 a 0). Ale ty mu píšeš <strong>písmena</strong>. Někde se tedy
+musí písmeno <strong>proměnit v číslo</strong> a zpátky. K tomu slouží <strong>tabulka</strong>, ve které je domluveno:
+<em>„Tohle číslo znamená tohle písmeno.“</em></p>
+
+<p><strong>ASCII</strong> (čti „aski“, American Standard Code for Information Interchange, 1963) je nejstarší a nejznámější taková
+tabulka. Má <strong>128 položek</strong> (čísla 0–127) a každému číslu přiřazuje jeden znak:</p>
+
+<div class="scroll">
+<table>
+  <tr><th>Číslo</th><th>Znak</th><th>Poznámka</th></tr>
+  <tr><td>32</td><td>(mezera)</td><td>ano, i mezera je znak a má své číslo</td></tr>
+  <tr><td>33</td><td>!</td><td></td></tr>
+  <tr><td>48 – 57</td><td>0 – 9</td><td>číslice – pozor, znak „7“ má kód 55, není to číslo 7!</td></tr>
+  <tr><td>65 – 90</td><td>A – Z</td><td>velká písmena, po sobě</td></tr>
+  <tr><td>97 – 122</td><td>a – z</td><td>malá písmena, přesně o 32 výš než velká</td></tr>
+  <tr><td>10</td><td>(nový řádek)</td><td>neviditelný „řídicí“ znak – když zmáčkneš Enter</td></tr>
+  <tr><td>127</td><td>(delete)</td><td>poslední položka</td></tr>
+</table>
+</div>
+
+<p>Slovo <code>Ahoj</code> je tedy pro počítač: <code>65 104 111 106</code>. A v jedničkách a nulách:
+<code>01000001 01101000 01101111 01101010</code>. Každé písmeno = jeden bajt (8 bitů).</p>
+
+<div class="try">
+  <label for="asciiIn">Vyzkoušej si: napiš písmeno nebo slovo (bez háčků)</label>
+  <input id="asciiIn" type="text" maxlength="12" value="Ahoj" autocomplete="off">
+  <output id="asciiOut" for="asciiIn"></output>
+</div>
+
+<div class="box life"><strong>Příklad ze života</strong>
+<p><strong>Šatna v divadle.</strong> Odevzdáš kabát, dostaneš lísteček s číslem 65. Kabát se nikam „neproměnil“, jen má
+číslo, podle kterého se dá najít. Šatna = tabulka. Každý kabát (písmeno) má svoje číslo. Když přijdeš s číslem 65, dostaneš
+přesně svůj kabát, ne cizí – protože se všichni drží jedné tabulky.</p>
+<p><strong>Morseovka</strong> dělá totéž: A = <code>·−</code>, B = <code>−···</code>. Taky je to „tabulka převodu písmen na něco,
+co se dá poslat drátem“. ASCII je morseovka pro počítače.</p>
+<p><strong>Noty.</strong> Notový zápis je domluva, že kolečko na druhé lince znamená tón G. Kdo tu domluvu nezná, vidí jen
+puntíky. Kdo ji zná, slyší melodii.</p>
+</div>
+
+<div class="box why"><strong>Proč to existuje</strong>
+<p>Důvod není jen „aby se písmena dala uložit“ – to by každý počítač mohl dělat po svém. Pointa je ve slově
+<strong>standard</strong>, tedy <strong>domluva mezi všemi</strong>. Před ASCII měl každý výrobce vlastní tabulku: na stroji
+firmy A znamenalo číslo 65 písmeno „A“, na stroji firmy B třeba „M“. Když jsi poslal text z jednoho na druhý, vyšel z toho
+nesmysl. ASCII je <strong>dohoda, aby si počítače rozuměly</strong>.</p>
+<p>A proč zrovna takhle chytře uspořádaná? Všimni si: <strong>malé písmeno = velké + 32</strong>. V binárce je 32 = <code>00100000</code>,
+takže rozdíl mezi „A“ a „a“ je <strong>jeden jediný bit</strong>. Počítač tedy převede text na velká písmena tím, že u každého
+bajtu „zhasne“ jeden bit. Číslice 0–9 jdou po sobě od 48, takže z kódu znaku „7“ (55) dostaneš číslo 7 odečtením 48.
+Tabulka je navržená tak, aby se s ní <strong>snadno počítalo</strong>.</p>
+</div>
+
+<div class="box without"><strong>Co by se stalo, kdyby ASCII neexistovalo</strong>
+<ul>
+  <li>Email napsaný na Macu by na Windows vypadal jako <code>Ţ§¤Řľ</code>. Něco podobného jsi možná viděl, když se
+  pokazí háčky – to je přesně tenhle problém, jen s českými znaky (viz níže).</li>
+  <li>Web, který čteš, by nemohl existovat – každý prohlížeč by text „četl“ jinou tabulkou.</li>
+  <li>Programovací jazyky, soubory, klávesnice, tiskárny – vše by potřebovalo překladač pro každou dvojici výrobců.</li>
+</ul>
+</div>
+
+<h3>A co háčky a čárky? (Unicode)</h3>
+<p>ASCII je americká tabulka a má jen 128 míst – <strong>na „ě, š, č, ř“ se nedostalo</strong>, natož na azbuku, čínštinu nebo
+emoji. Roky se to lepilo různými národními tabulkami (v Česku jich bylo několik navzájem nekompatibilních – odtud rozbité
+háčky ve starých emailech). Dnes se používá <strong>Unicode</strong>: obří tabulka s více než 150 000 znaky pro všechny
+jazyky světa + emoji. Důležité: <strong>prvních 128 znaků Unicode je přesně ASCII</strong>. Stará dohoda nezmizela,
+jen se rozšířila. 😀 má v Unicode číslo 128 512.</p>
+
+<!-- ============================================================ -->
+<h2 id="interface">5. Interface (rozhraní) <small>Domluvené místo, kde se dvě věci potkávají</small></h2>
+
+<h3>Co to je</h3>
+<p><strong>Interface</strong> (česky <em>rozhraní</em>) je <strong>domluva o tom, jak spolu dvě věci budou mluvit</strong> –
+jaký mají tvar, jaké signály si posílají a v jakém pořadí. Slovo je široké a používá se na několik úrovní:</p>
+
+<div class="scroll">
+<table>
+  <tr><th>Druh rozhraní</th><th>Mezi kým</th><th>Příklady</th></tr>
+  <tr><td><strong>Hardwarové</strong> (fyzické)</td><td>zařízení ↔ zařízení</td><td>USB, HDMI, sluchátkový jack 3,5 mm, Bluetooth, Wi-Fi</td></tr>
+  <tr><td><strong>Uživatelské</strong> (UI, user interface)</td><td>člověk ↔ program</td><td>tlačítka, menu, ikony, okna; dotyková gesta; hlasový asistent</td></tr>
+  <tr><td><strong>Programové</strong> (API)</td><td>program ↔ program</td><td>mapa v aplikaci na objednávání jídla je od Googlu – aplikace s ní mluví přes API</td></tr>
+</table>
+</div>
+
+<p>Společné je vždy: <strong>obě strany se musí držet stejné domluvy.</strong> Zástrčka musí pasovat do zásuvky
+<em>tvarem</em> i <em>tím, co po drátech teče</em>.</p>
+
+<div class="box life"><strong>Příklad ze života</strong>
+<p><strong>Zásuvka na zeď.</strong> V Česku má dva kolíky + třetí kolík ze zdi, 230 V, 50 Hz. Každý výrobce spotřebičů
+tu domluvu zná, proto zastrčíš cokoli od kohokoli. V Anglii je zásuvka jiná – jiné rozhraní – a potřebuješ
+<strong>redukci</strong>, což je vlastně „překladač mezi dvěma rozhraními“. Přesně to je i redukce USB-C → HDMI.</p>
+<p><strong>Okénko na poště.</strong> Nezajímá tě, co se děje za okénkem (třídicí linka, auta, letadla). Zajímá tě jen domluva:
+sem položím dopis a peníze, dostanu lístek. Okénko = rozhraní. Vnitřek pošty se může kompletně změnit a ty to nepoznáš,
+dokud okénko funguje stejně.</p>
+<p><strong>Volant a pedály.</strong> Škoda, Toyota i Tesla mají úplně jiné motory, ale <em>stejné rozhraní pro řidiče</em>.
+Proto přesedneš z jednoho do druhého a umíš řídit. Kdyby každá značka měla ovládání jinak, musel bys mít řidičák na každou zvlášť.</p>
+</div>
+
+<div class="box why"><strong>Proč to existuje</strong>
+<p>Dva důvody, a oba jsou vlastně o <strong>svobodě obě strany měnit nezávisle</strong>:</p>
+<p><strong>1. Aby věci od různých lidí pasovaly k sobě.</strong> Myš od Logitechu funguje s počítačem od Lenova, protože se
+oba drží dohody jménem USB. Logitech nemusí Lenovu volat a domlouvat se – stačí, že oba čtou stejný standard.</p>
+<p><strong>2. Aby šlo vnitřek vyměnit, aniž by si toho okolí všimlo.</strong> Aplikace Mapy.cz si přes rozhraní řekne
+operačnímu systému „ukaž mi polohu“. Telefon může polohu zjišťovat přes GPS, přes Wi-Fi nebo věštěním z koule – aplikaci
+je to jedno, dostane souřadnice. Díky tomu můžou tisíce programátorů dělat na jedné věci, aniž by každý znal celek.
+<strong>Rozhraní je způsob, jak rozdělit velký problém na malé kousky s jasnými hranicemi.</strong></p>
+</div>
+
+<div class="box without"><strong>Co by se stalo, kdyby rozhraní (standardy) neexistovala</strong>
+<p>Nemusíme hádat, protože <strong>to tak ještě v 90. letech bylo</strong>: myš měla svůj konektor, klávesnice jiný, tiskárna
+další, skener další, joystick ještě další. Zadní strana počítače vypadala jako ježek a každý konektor pasoval jen na jednu věc.
+Když vymysleli něco nového, nebylo to kam zapojit. Proto vzniklo <strong>USB</strong> – „Universal Serial Bus“, přičemž
+to slovo <em>universal</em> je přesně tenhle slib: jeden konektor pro všechno.</p>
+<p>Bez uživatelského rozhraní (UI) by se počítač ovládal jen psaním příkazů – což se reálně dělalo a dělá, ale většinu lidí
+to od počítačů odrazovalo. Ikony, okna a myš (Xerox, pak Apple 1984) byly vynálezem <strong>nového rozhraní</strong>, ne nového
+počítače – a změnily, kdo všechno může počítač používat.</p>
+<p>Bez API by každá aplikace musela mít vlastní mapu, vlastní platební systém, vlastní přihlašování. Dnes si to „půjčí“
+přes rozhraní.</p>
+</div>
+
+<h3>Proč to zajímá někoho na uměleckém oboru</h3>
+<p>Navrhování uživatelského rozhraní (<strong>UI/UX design</strong>) je výtvarná profese. Rozhoduje se, kde bude tlačítko,
+jak velké, jaké barvy, co se stane po kliknutí – a jestli to člověk pochopí bez návodu. Dobré rozhraní je neviditelné:
+nikdo si ho nevšimne, protože prostě „funguje“. Špatné rozhraní poznáš podle toho, že u pokladního automatu stojíš a nevíš, kam sáhnout.</p>
+
+<!-- ============================================================ -->
+<h2 id="komprese">6. Komprimace dat <small>Jak zmenšit soubor – a kdy při tom něco ztratíš</small></h2>
+
+<h3>Co to je</h3>
+<p><strong>Komprimace</strong> (komprese) = zapsat stejnou informaci <strong>menším počtem bitů</strong>. Existují dva úplně
+odlišné přístupy a je důležité je nezaměnit:</p>
+
+<div class="scroll">
+<table>
+  <tr><th></th><th>Bezztrátová (lossless)</th><th>Ztrátová (lossy)</th></tr>
+  <tr><td>Princip</td><td>Chytřejší zápis. Po rozbalení <strong>úplně stejná data</strong>, bit po bitu.</td>
+      <td>Některé informace se <strong>zahodí navždy</strong> – vybírají se ty, kterých si člověk nejméně všimne.</td></tr>
+  <tr><td>Úspora</td><td>Menší (typicky 2× až 5×, u textu i víc)</td><td>Velká (10× až 100×)</td></tr>
+  <tr><td>Formáty</td><td>ZIP, PNG, FLAC, GIF</td><td>JPG/JPEG, MP3, AAC, MP4/AVI s H.264, WebP (ztrátový režim)</td></tr>
+  <tr><td>Hodí se na</td><td>text, programy, loga, kresby s ostrými hranami, archivace originálů</td><td>fotky, video, hudba – věci, kde „skoro stejné“ stačí</td></tr>
+</table>
+</div>
+
+<h3>Jak funguje bezztrátová – příklad, který můžeš dělat rukou</h3>
+<p>Máš řádek pixelů: <code>BBBBBBBBBČČČBBBBB</code> (B = bílá, Č = černá). Místo 17 znaků napíšeš
+<code>9B 3Č 5B</code> – 6 znaků, a <strong>zpátky to poskládáš úplně přesně</strong>. Tomu se říká <em>run-length encoding</em>
+a takhle (v chytřejší podobě) funguje PNG nebo GIF. Funguje dobře, když se věci opakují: velké jednobarevné plochy, text.
+Na fotce, kde je každý pixel trochu jiný, to skoro nic neušetří – proto na fotky bezztrátovka nestačí.</p>
+
+<p>Druhý trik: <strong>častým věcem dej kratší kód</strong>. V češtině je „e“ nejčastější písmeno a „w“ skoro nikdy. Když „e“
+zapíšeš třemi bity a „w“ dvanácti, průměrně ušetříš. (Morseovka to dělá taky: E = <code>·</code>, nejčastější písmeno v
+angličtině má nejkratší značku.) Tohle dělá ZIP.</p>
+
+<h3>Jak funguje ztrátová – JPG</h3>
+<p>JPG využívá toho, že <strong>lidské oko je nedokonalé</strong>:</p>
+<ol>
+  <li>Oko vnímá <strong>jas</strong> mnohem přesněji než <strong>barvu</strong>. JPG tedy u barvy uloží jen každý druhý nebo čtvrtý pixel
+  a ty mezi nimi dopočítá. Ztráta, které si skoro nevšimneš.</li>
+  <li>Oko si všimne <strong>velkých plynulých přechodů</strong> (obloha), ale ne <strong>jemného šumu</strong> (drobné rozdíly
+  mezi sousedními pixely trávy). JPG rozdělí obrázek na čtverečky 8 × 8 pixelů, u každého spočítá, kolik je v něm „hrubé“
+  a kolik „jemné“ kresby, a <strong>jemnou kresbu zaokrouhlí nebo zahodí</strong>.</li>
+</ol>
+<p>Čím větší kompresi nastavíš, tím víc zahodí. Při přehnané kompresi uvidíš <strong>čtverečky 8 × 8</strong> a „špínu“
+kolem ostrých hran – to jsou ty zahozené detaily. Tomu se říká <em>artefakty</em>.</p>
+
+<h3>Video – AVI, MP4</h3>
+<p>Pozor na malý chyták v zadání: <strong>AVI není způsob komprese</strong>, je to <strong>obálka</strong> (kontejner), do které se
+video a zvuk balí. Stejně MP4 nebo MKV. Uvnitř obálky je video zkomprimované nějakým <strong>kodekem</strong> (H.264, H.265,
+AV1…) – a ten je prakticky vždy ztrátový. Proč musí být? Spočítejme si to:</p>
+<pre>Full HD = 1920 × 1080 = 2 073 600 pixelů
+× 3 bajty na barvu       = cca 6 MB na jeden snímek
+× 25 snímků za vteřinu   = cca 150 MB za vteřinu
+× 90 minut filmu         = cca 800 GB    (nezkomprimováno)
+
+Stejný film na Netflixu:   cca 3 – 8 GB   (zkomprimováno 100× až 200×)</pre>
+<p>Video kodek přidává k trikům z JPG ještě jeden velký: <strong>po sobě jdoucí snímky jsou skoro stejné</strong>. Když se hýbe jen
+ústa herce a pozadí stojí, kodek uloží celý obrázek jen jednou za pár vteřin (tzv. klíčový snímek) a potom už jen
+„<strong>co se změnilo</strong>“. Proto se video rozsype na kostky, když ti vypadne kousek dat při streamování – chybí ti klíčový
+snímek a přehrávač nemá k čemu „změny“ přičítat.</p>
+
+<div class="box life"><strong>Příklad ze života</strong>
+<p><strong>Bezztrátová = zkratky.</strong> „Pozdravuj Pavla, Petra, Pepu a Pavlínu“ → „pozdravuj všechny P“. Kdo ví, kdo jsou „všichni P“,
+rozbalí to zpátky přesně. Nic se neztratilo. Nebo <strong>recept:</strong> „2× zopakuj: přidej vejce, zamíchej“ místo vypisování.</p>
+<p><strong>Ztrátová = převyprávění.</strong> Kamarádka ti převypráví film: „Je to o chlapovi, co hledá dceru, a nakonec ji najde.“ Dvě
+vteřiny místo dvou hodin, podstatu víš – ale <strong>detaily jsou pryč a nikdy je zpátky nedostaneš</strong>. Když to ona
+převypráví dalšímu a ten dalšímu, pokaždé něco ubude. Přesně to se děje, když JPG několikrát otevřeš, upravíš a znovu uložíš –
+kvalita pokaždé klesne.</p>
+<p><strong>Skica vs. fotka.</strong> Výtvarník kreslí portrét pár tahy – ztrátová komprese obličeje. Poznáš, kdo to je, ale
+póry na kůži tam nejsou. A nikdo to nepovažuje za „horší“ než fotka – jen je to jiný účel.</p>
+</div>
+
+<div class="box why"><strong>Proč to existuje</strong>
+<p>Protože <strong>místo a rychlost přenosu stojí peníze a čas</strong>. Bez komprese:</p>
+<ul>
+  <li>jedna fotka z telefonu by měla 30–50 MB místo 3 MB; do paměti telefonu by se jich vešlo desetkrát méně,</li>
+  <li>video přes internet by nefungovalo vůbec (viz výpočet výše – 150 MB za vteřinu neutáhne žádná domácí přípojka),</li>
+  <li>hudební knihovna s 1000 písničkami by měla 50 GB místo 5 GB.</li>
+</ul>
+<p>A proč existují <strong>dva druhy</strong>? Protože u některých dat <strong>každý bit je důležitý</strong> a u jiných ne. V programu
+nebo dokumentu změněný bit = chyba, nejde zahodit „ty méně důležité“. U fotky je naopak hloupé vozit 10× víc dat kvůli
+detailům, které oko stejně nevidí. Volba druhu komprese je vlastně otázka: <em>„Co je to za data a kdo/co je bude číst?“</em></p>
+</div>
+
+<div class="box without"><strong>Co by se stalo, kdyby komprese neexistovala</strong>
+<ul>
+  <li>Neexistoval by YouTube, Netflix, Spotify, videohovory. Technicky by to nešlo přenést.</li>
+  <li>Digitální foťák by se zaplnil po pár desítkách snímků.</li>
+  <li>Webové stránky by se načítaly minuty (dnes je většina dat na webu obrázky a video).</li>
+  <li>Internet by potřeboval mnohonásobně silnější kabely a datacentra, tedy by byl mnohem dražší a pomalejší.</li>
+</ul>
+</div>
+
+<h3>Praktické pravidlo pro tebe (umělecký obor!)</h3>
+<ul>
+  <li><strong>Originál ukládej bezztrátově</strong> (PNG, TIFF, RAW, nebo původní formát programu – PSD, Procreate). Z něj jde udělat cokoli.</li>
+  <li><strong>Na web a na posílání exportuj JPG</strong> (fotky, malby) nebo PNG (loga, kresby s ostrými hranami, průhlednost).</li>
+  <li><strong>Nikdy neupravuj a neukládej JPG opakovaně.</strong> Pokaždé ztratíš. Vždycky se vrať k originálu.</li>
+  <li>Logo v JPG = špína kolem hran. Logo patří do PNG nebo SVG.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="soustavy">7. Číselné soustavy <small>Dvojková, desítková, šestnáctková</small></h2>
+
+<h3>Nejdřív to, co už umíš, jen jsi o tom nepřemýšlel</h3>
+<p>Když napíšeš <strong>352</strong>, co to vlastně znamená? <strong>3 stovky + 5 desítek + 2 jednotky.</strong> Každá pozice má
+hodnotu <strong>desetkrát větší</strong> než ta napravo: 1, 10, 100, 1000… Proto <strong>desítková</strong> soustava. Máme
+<strong>deset číslic</strong> (0–9), a když dojdou, přidáme pozici vlevo.</p>
+<p>Proč zrovna deset? <strong>Protože máme deset prstů.</strong> Žádný hlubší důvod. Sumerové počítali po šedesáti (zbylo nám
+to v minutách a hodinách), Mayové po dvaceti (prsty na rukou i nohou).</p>
+
+<h3>Dvojková (binární) – soustava počítačů</h3>
+<p>Počítač nemá deset prstů. Má <strong>drát, kde buď je proud, nebo není</strong>. To jsou <strong>dvě</strong> možnosti, tedy
+dvě číslice: <strong>0 a 1</strong>. Pozice má hodnotu <strong>dvakrát</strong> větší než ta napravo: 1, 2, 4, 8, 16, 32, 64, 128…</p>
+<p>Číslo <code>1011</code> ve dvojkové je: 1×8 + 0×4 + 1×2 + 1×1 = <strong>11</strong>.</p>
+
+<div class="scroll">
+<table>
+  <tr><th>Pozice (zprava)</th><th>8.</th><th>7.</th><th>6.</th><th>5.</th><th>4.</th><th>3.</th><th>2.</th><th>1.</th></tr>
+  <tr><td>Hodnota</td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+  <tr><td>Příklad: 65 (= „A“)</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+  <tr><td>Příklad: 255</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+</table>
+</div>
+<p>Osm pozic = osm bitů = <strong>jeden bajt</strong>. Do bajtu se vejde 0 až 255, tedy <strong>256</strong> různých hodnot
+(2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 2<sup>8</sup>). Teď víš, proč ASCII má 128 znaků (7 bitů) a proč barva má složky 0–255.</p>
+
+<p><strong>Jak převést z desítkové do dvojkové</strong> (ručně): opakovaně děl dvěma a zapisuj zbytky, pak je přečti odspodu.</p>
+<pre>13 : 2 = 6  zbytek 1   ↑
+ 6 : 2 = 3  zbytek 0   | čti
+ 3 : 2 = 1  zbytek 1   | zdola
+ 1 : 2 = 0  zbytek 1   | nahoru
+                   → 1101      (kontrola: 8 + 4 + 0 + 1 = 13 ✓)</pre>
+
+<h3>Šestnáctková (hexadecimální, „hex“) – zkratka pro lidi</h3>
+<p>Binárka je pro člověka nečitelná: <code>11011110101011011011111011101111</code>. Zkus to opsat bez chyby. Proto se
+používá šestnáctková soustava: má <strong>16 číslic</strong>, a protože máme jen deset arabských, doplní se písmeny:
+<strong>0 1 2 3 4 5 6 7 8 9 A B C D E F</strong>, kde A = 10, B = 11, … F = 15. Pozice má hodnotu 16× větší: 1, 16, 256, 4096…</p>
+<p>Kouzlo: <strong>16 = 2<sup>4</sup></strong>, takže <strong>jedna hex číslice = přesně čtyři bity</strong>. Převod mezi binárkou a hexem
+je triviální – rozsekáš bity po čtyřech a každou čtveřici přepíšeš:</p>
+<pre>1101 1110 1010 1101 1011 1110 1110 1111
+  D    E    A    D    B    E    E    F     →  DEADBEEF</pre>
+<p>Z nečitelných 32 znaků je 8 znaků. Jeden bajt = vždycky <strong>dvě hex číslice</strong> (00 až FF). Proto hex: je to
+<strong>binárka, kterou člověk přečte</strong>. S desítkovou by to tak hezky nešlo (10 není mocnina dvou, bajt v desítkové je
+někdy 2 číslice, někdy 3, a hranice bajtů nejsou vidět).</p>
+
+<div class="try">
+  <label for="numIn">Vyzkoušej si: zadej číslo od 0 do 65535</label>
+  <input id="numIn" type="number" min="0" max="65535" value="202" autocomplete="off">
+  <output id="numOut" for="numIn"></output>
+</div>
+
+<h3>Kde hex potkáš ty – barvy!</h3>
+<p>Ve všech grafických programech a na webu se barva zapisuje jako <code>#RRGGBB</code> – tři bajty: červená, zelená, modrá,
+každý 00–FF (0–255), každý jako dvě hex číslice.</p>
+<div class="scroll">
+<table>
+  <tr><th>Zápis</th><th>R</th><th>G</th><th>B</th><th>Barva</th></tr>
+  <tr><td><code>#FF0000</code></td><td>255</td><td>0</td><td>0</td><td><span style="display:inline-block;width:3em;height:1.1em;background:#FF0000;vertical-align:middle;border:1px solid var(--line)"></span> čistě červená</td></tr>
+  <tr><td><code>#FFFFFF</code></td><td>255</td><td>255</td><td>255</td><td><span style="display:inline-block;width:3em;height:1.1em;background:#FFFFFF;vertical-align:middle;border:1px solid var(--line)"></span> bílá (všechno naplno)</td></tr>
+  <tr><td><code>#000000</code></td><td>0</td><td>0</td><td>0</td><td><span style="display:inline-block;width:3em;height:1.1em;background:#000000;vertical-align:middle;border:1px solid var(--line)"></span> černá (nic nesvítí)</td></tr>
+  <tr><td><code>#808080</code></td><td>128</td><td>128</td><td>128</td><td><span style="display:inline-block;width:3em;height:1.1em;background:#808080;vertical-align:middle;border:1px solid var(--line)"></span> střední šedá</td></tr>
+  <tr><td><code>#1F4FD8</code></td><td>31</td><td>79</td><td>216</td><td><span style="display:inline-block;width:3em;height:1.1em;background:#1F4FD8;vertical-align:middle;border:1px solid var(--line)"></span> modrá nadpisů na této stránce</td></tr>
+</table>
+</div>
+<p>256 × 256 × 256 = <strong>16,7 milionu barev</strong>. Odtud věta „monitor zobrazí 16,7 milionu barev“ – to je přesně
+„tři bajty na pixel“. Všechno z této stránky se tu potkává: pixely, bajty, hex.</p>
+
+<div class="box life"><strong>Příklad ze života</strong>
+<p><strong>Vypínače.</strong> Tři vypínače v řadě. Každý je buď nahoře, nebo dole. Kolik různých kombinací? 2 × 2 × 2 = 8.
+Očísluj je 0–7 a máš tříbitová binární čísla. Osm vypínačů = 256 kombinací = bajt.</p>
+<p><strong>Mince.</strong> Kdyby existovaly jen mince 1, 2, 4, 8, 16 Kč (každá nejvýš jednou), jak zaplatíš 13 Kč? 8 + 4 + 1.
+To je přesně 01101 – binárka. Všimni si, že <strong>každou částku jde zaplatit právě jedním způsobem</strong>. Proto to funguje
+jako zápis čísla.</p>
+<p><strong>Tucty a kopy.</strong> Vejce se počítají po dvanácti, dřív po šedesáti (kopa). Lidé si volí základ podle toho, co se
+jim hodí – a počítač si „zvolil“ dvojku, protože nic jiného fyzicky neumí.</p>
+</div>
+
+<div class="box why"><strong>Proč to existuje</strong>
+<p><strong>Dvojková</strong> existuje, protože rozlišit <strong>dva</strong> stavy (je napětí / není) je elektricky nejspolehlivější.
+Zkusily se i počítače s deseti stavy napětí (0 V, 1 V, 2 V… 9 V), ale při nejmenším šumu se 4 V a 5 V pletly. „Je / není“ se
+neplete. Spolehlivost vyhrála nad pohodlím.</p>
+<p><strong>Šestnáctková</strong> existuje čistě <strong>pro pohodlí lidí</strong>. Počítači je úplně jedno, on vidí jen bity.
+Hex je způsob, jak bity zapsat krátce a přitom tak, aby šlo na první pohled vidět, kde končí jeden bajt a začíná druhý.
+Programátor, který ladí chybu, nebo grafik, který opisuje barvu, by se v binárce utopil.</p>
+<p><strong>Desítková</strong> existuje, protože jsme lidé s deseti prsty a tak se to v matematice ustálilo. Počítač ji nepoužívá
+vůbec – když ti ukáže „352“, nejdřív to z binárky <strong>převedl pro tebe</strong>.</p>
+</div>
+
+<div class="box without"><strong>Co by se stalo, kdyby… </strong>
+<ul>
+  <li>…<strong>počítače nepoužívaly dvojkovou:</strong> byly by nespolehlivé, nebo složité a drahé. Celá dnešní elektronika
+  stojí na miliardách tranzistorů, které umějí jen „pustit / nepustit“. Jiná soustava by znamenala úplně jinou fyziku čipů.</li>
+  <li>…<strong>neexistoval hex:</strong> programátoři by opisovali 32místná binární čísla a dělali chyby. Barvy na webu by se psaly
+  jako <code>rgb(31, 79, 216)</code> – což mimochodem jde taky, jen je to delší a nejde z toho vidět bajty.</li>
+  <li>…<strong>neexistoval pojem „soustava“ vůbec:</strong> nikdo by nechápal, proč má bajt zrovna 256 hodnot, proč je 1 kB
+  „1024“ a ne 1000, proč jsou barvy do 255, proč se hry z roku 1990 vešly do 64 kB. Všechna ta „divná čísla“ v IT jsou
+  mocniny dvojky a bez binárky vypadají jako náhoda.</li>
+</ul>
+</div>
+
+<!-- ============================================================ -->
+<section class="summary" id="shrnuti">
+<h2>Shrnutí na jednu stránku</h2>
+<ul>
+  <li><strong>Pixel a rozlišení:</strong> obraz rozsekaný na očíslovatelné čtverečky. Víc čtverečků = jemnější obraz, ale víc dat.</li>
+  <li><strong>Periferie:</strong> „okénka“, kterými s počítačem mluvíš. Jsou oddělené, aby šly vyměňovat a kombinovat.</li>
+  <li><strong>Herní konzole:</strong> počítač na jeden účel. Stejný u všech → tvůrci her vědí, s čím počítat; hráči nic nenastavují.</li>
+  <li><strong>ASCII:</strong> domluvená tabulka písmeno ↔ číslo. Bez společné domluvy by si počítače nerozuměly. Unicode ji rozšiřuje na celý svět.</li>
+  <li><strong>Interface:</strong> dohoda, jak se dvě věci potkají (zásuvka, USB, tlačítka, API). Umožňuje měnit jednu stranu bez druhé.</li>
+  <li><strong>Komprese:</strong> bezztrátová = chytřejší zápis, vše se vrátí. Ztrátová = zahodí, co oko/ucho nevnímá, ale navždy.
+  Originály drž bezztrátově.</li>
+  <li><strong>Soustavy:</strong> binárka, protože drát zná jen „je / není“. Hex, aby to člověk přečetl (1 hex číslice = 4 bity, bajt = 2 hex číslice).
+  Desítková jen pro nás.</li>
+</ul>
+<p>A ta jedna nit, co tím vším prochází: <strong>všechno v počítači je číslo zapsané v jedničkách a nulách</strong>, a většina
+„IT pojmů“ je jen domluva, jak něco lidského (obraz, text, barvu, zvuk) na ta čísla převést – a jak se na té domluvě shodnout
+se všemi ostatními.</p>
+</section>
+
+<footer>
+  <p>Související taháky na tomto webu: <a href="prevody-soustav.html">Převody číselných soustav</a>,
+  <a href="ascii.html">Soustavy a ASCII tabulka</a>.</p>
+</footer>
+
+</main>
+
+<script>
+(function () {
+  var aIn = document.getElementById('asciiIn'), aOut = document.getElementById('asciiOut');
+  function ascii() {
+    var s = aIn.value, lines = [];
+    if (!s) { aOut.textContent = ''; return; }
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c > 127) { lines.push('"' + s[i] + '"  není v ASCII (Unicode ' + c + ') – háčky ASCII nezná'); continue; }
+      var b = c.toString(2); while (b.length < 8) b = '0' + b;
+      var h = c.toString(16).toUpperCase(); if (h.length < 2) h = '0' + h;
+      lines.push('"' + (s[i] === ' ' ? 'mezera' : s[i]) + '"  →  ' + c + '  =  ' + b + ' (bin)  =  ' + h + ' (hex)');
+    }
+    aOut.textContent = lines.join('\n');
+  }
+  aIn.addEventListener('input', ascii); ascii();
+
+  var nIn = document.getElementById('numIn'), nOut = document.getElementById('numOut');
+  function num() {
+    var n = parseInt(nIn.value, 10);
+    if (isNaN(n) || n < 0 || n > 65535) { nOut.textContent = 'Zadej celé číslo 0 – 65535.'; return; }
+    var b = n.toString(2), h = n.toString(16).toUpperCase();
+    while (b.length % 4) b = '0' + b;
+    var groups = b.match(/.{4}/g).join(' ');
+    var expl = [];
+    for (var i = 0; i < b.length; i++) if (b[i] === '1') expl.push(Math.pow(2, b.length - 1 - i));
+    nOut.textContent =
+      'desítkově:    ' + n + '\n' +
+      'dvojkově:     ' + groups + '\n' +
+      'šestnáctkově: ' + h + '   (každá čtveřice bitů = jedna hex číslice)\n' +
+      'rozklad:      ' + (expl.length ? expl.join(' + ') + ' = ' + n : '0');
+  }
+  nIn.addEventListener('input', num); num();
+})();
+</script>
+</body>
+</html>
