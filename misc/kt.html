@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alchymie Kateřiny Tučkové</title>
+  <style>
+    :root {
+      --bg-paper: #faf7f2;
+      --bg-card: #ffffff;
+      --bg-accent: #f3ede2;
+      --bg-dark: #1c1917;
+      --ink-main: #262220;
+      --ink-muted: #6b625b;
+      --burgundy: #7f1d1d;
+      --burgundy-soft: #fef2f2;
+      --amber: #92400e;
+      --amber-soft: #fffbeb;
+      --indigo: #1e3a8a;
+      --indigo-soft: #eff6ff;
+      --emerald: #065f46;
+      --emerald-soft: #ecfdf5;
+      --violet: #5b21b6;
+      --violet-soft: #f5f3ff;
+      --border: #e5dec9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: "Georgia", "Cambria", "Times New Roman", serif;
+      line-height: 1.78;
+      font-size: 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hlavička ve stylu literární revue */
+    header.hero {
+      background: linear-gradient(180deg, #1c1917 0%, #292524 100%);
+      color: #faf7f2;
+      padding: 5rem 1.5rem 4.5rem;
+      text-align: center;
+      border-bottom: 5px solid var(--burgundy);
+    }
+
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .kicker {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fca5a5;
+      margin-bottom: 1.25rem;
+      display: inline-block;
+      border: 1px solid rgba(252, 165, 165, 0.35);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      line-height: 1.18;
+      margin: 0 0 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: 1.22rem;
+      line-height: 1.65;
+      color: #d6d3d1;
+      max-width: 740px;
+      margin: 0 auto;
+      font-style: italic;
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+    }
+
+    .prose-col {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 1.95rem;
+      line-height: 1.28;
+      color: var(--burgundy);
+      margin: 3.5rem 0 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: var(--bg-dark);
+      margin: 2.2rem 0 0.8rem;
+    }
+
+    p {
+      margin: 0 0 1.35rem;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-size: 4.1rem;
+      line-height: 0.82;
+      padding-right: 0.65rem;
+      padding-top: 0.25rem;
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    /* Callout boxy a manifestační citáty */
+    .manifesto-box {
+      background-color: var(--bg-accent);
+      border-left: 5px solid var(--burgundy);
+      padding: 1.75rem 2rem;
+      margin: 2.5rem 0;
+      border-radius: 0 0.6rem 0.6rem 0;
+      font-size: 1.08rem;
+    }
+
+    .manifesto-box strong {
+      color: var(--burgundy);
+    }
+
+    /* Barevný rentgen odstavce */
+    .xray-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 2rem;
+      margin: 2.5rem 0;
+      box-shadow: 0 6px 24px rgba(28, 25, 23, 0.06);
+    }
+
+    .xray-header {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.4rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+    }
+
+    .legend-item {
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.35rem;
+      font-weight: 600;
+    }
+
+    .v-narrator {
+      background-color: var(--indigo-soft);
+      color: var(--indigo);
+      border-bottom: 2px solid #93c5fd;
+      padding: 0.08rem 0.25rem;
+      border-radius: 0.2rem;
+    }
+
+    .v-fid {
+      background-color: var(--amber-soft);
+      color: var(--amber);
+      border-bottom: 2px solid #fcd34d;
+      padding: 0.08rem 0.25rem;
+      border-radius: 0.2rem;
+    }
+
+    .v-direct {
+      background-color: var(--burgundy-soft);
+      color: var(--burgundy);
+      border-bottom: 2px solid #fca5a5;
+      padding: 0.08rem 0.25rem;
+      border-radius: 0.2rem;
+      font-weight: 600;
+    }
+
+    .v-ghost {
+      background-color: var(--violet-soft);
+      color: var(--violet);
+      border-bottom: 2px solid #c4b5fd;
+      padding: 0.08rem 0.25rem;
+      border-radius: 0.2rem;
+      font-weight: 600;
+    }
+
+    .xray-quote {
+      font-size: 1.12rem;
+      line-height: 2.05;
+      margin: 0;
+    }
+
+    /* Trojjazyčná komparativní laboratoř */
+    .tri-grid-wrapper {
+      margin: 2.8rem 0;
+    }
+
+    .tri-title {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--burgundy);
+      margin-bottom: 0.85rem;
+    }
+
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .tri-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lang-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .lang-card.cz {
+      border-top: 4px solid var(--burgundy);
+    }
+
+    .lang-card.en {
+      border-top: 4px solid var(--indigo);
+    }
+
+    .lang-card.pl {
+      border-top: 4px solid var(--emerald);
+    }
+
+    .lang-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .badge {
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .badge-orig {
+      background-color: var(--burgundy-soft);
+      color: var(--burgundy);
+    }
+
+    .badge-softened {
+      background-color: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .badge-amplified {
+      background-color: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .badge-neutral {
+      background-color: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .lang-quote {
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: var(--ink-main);
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .lang-quote mark {
+      background-color: #fef08a;
+      color: #1c1917;
+      padding: 0.05rem 0.2rem;
+      border-radius: 0.2rem;
+    }
+
+    .lang-note {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 0.8rem;
+      margin: 0;
+    }
+
+    /* Přehledová tabulka postupů */
+    .concept-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2.5rem 0;
+      background-color: var(--bg-card);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .concept-table th {
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      text-align: left;
+      padding: 0.95rem 1.15rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .concept-table td {
+      padding: 1rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .concept-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    footer {
+      max-width: 740px;
+      margin: 4rem auto 0;
+      padding-top: 2rem;
+      border-top: 2px solid var(--border);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="kicker">o naratologické alchymii </div>
+      <br>
+      <div class="kicker">Gemini 4 Carbon o románu K. Tučkové</div>
+      
+      <h1> </h1>
+      <p class="subtitle">
+         
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <div class="prose-col">
+      <p class="dropcap">
+        Každý, kdo prošel střední školou a prvním semestrem bohemistiky, si nese v hlavě úhlednou, sterilní pitevnu. Na jednom stole leží <strong>ich-forma</strong> (vypravěč v 1. osobě: subjektivní, autentický, omezený vlastním horizontem), na druhém <strong>er-forma</strong> (vypravěč ve 3. osobě: buď vševědoucí demiurg shlížející z oblaků, nebo objektivní kamera). U maturity dostanete úryvek, zakroužkujete slovesnou osobu, zkontrolujete uvozovky u přímé řeči a máte hotovo. Jenže právě tahle školometská taxonomie zavraždila v tisících čtenářů tušení, že <strong>stylistika není účetnictví gramatických osob, ale čistá sugesce a mystika</strong>.
+      </p>
+
+      <p>
+        Pak totiž otevřete <em>Vyhnání Gerty Schnirch</em> (2009) od Kateřiny Tučkové — a zjistíte, že se vám v rodné češtině děje něco závratného. Čtete jediný odstavec a najednou ztrácíte pevnou půdu pod nohama: mluví tu autorský vypravěč <em>o</em> hrdince? Přemítá hrdinka sama <em>v sobě</em>? Mluví někdo třetí <em>k</em> hrdince, nebo dokonce přímo k vám? Začne nová kapitola, uběhne půl strany, vy slyšíte intenzivní proud myšlenek, ale netušíte, v čí lebce jste se to vlastně ocitli — a dochází vám to až zpětně jako při vyvolávání fotografické desky ve vývojce.
+      </p>
+
+      <div class="manifesto-box">
+        <strong>Proč se text při takovém „masakru“ nerozpadne?</strong> Protože lidské vědomí ve chvílích traumatu, lásky ani vzpomínání nemluví v uvozovkách. Tučková nebuduje věty podle školní mluvnice, ale podle <strong>neurologie prožitku</strong>. Když rozostří hranici mezi tím, <em>kdo se dívá</em> (fokalizace), a tím, <em>kdo vyslovuje větu</em> (hlas), donutí vaši obrazotvornost opustit dvojrozměrné čtení a poskládat scénu stereoskopicky — zvenku i zevnitř v témže zlomku vteřiny.
+      </div>
+
+      <h2>1. Anatomie jednoho odstavce: Čtyři hlasy bez jediné uvozovky</h2>
+
+      <p>
+        V klasické <em>er-formě</em> funguje uvozovka jako celní závora: tady končí pasáž vypravěče, teď mluví postava. Tučková v celém románu uvozovky u přímé řeči <strong>zcela ruší</strong> (v dialogu jí stačí pomlčka, ve vnitřních monolozích dokonce vůbec nic). Tím zbourá přehradu mezi pásmem vypravěče a pásmem postavy a spustí <strong>polopřímou řeč</strong> (<em>free indirect discourse</em>, polsky <em>mowa pozornie zależna</em>) kombinovanou s <strong>neznačenou přímou řečí</strong> a <strong>dynamickým střídáním slovesných časů</strong>.
+      </p>
+
+      <p>
+        Podívejme se pod mikroskopem na jediný odstavec z <em>Prologu</em>. Gerta se v noci z 30. na 31. května 1945 vleče v koloně brněnského pochodu smrti. Sledujte, kolikrát během osmi vět přeskočí gramatická osoba, čas i mluvčí:
+      </p>
+    </div>
+
+    <!-- X-RAY 1: PROLOG MEDÚZA -->
+    <div class="xray-panel">
+      <div class="xray-header">
+        <span>Rentgen textu #1 • Prolog (Pochod k Pohořelicím)</span>
+        <span>4 vypravěčské režimy v 1 odstavci</span>
+      </div>
+      <div class="legend">
+        <span class="legend-item v-narrator">Objektivní er-forma / kamera</span>
+        <span class="legend-item v-fid">Polopřímá řeč (3. os. + slovník a emoce Gerty)</span>
+        <span class="legend-item v-direct">Neznačený skok do 2. osoby (vnitřní imperativ)</span>
+      </div>
+      <p class="xray-quote">
+        <span class="v-fid">Bůh totiž neví, kam ji teď ženou, to ví jen ti zuřiví hejsci, a nakonec možná že ani oni ne.</span>
+        <span class="v-fid">Taková nedozrálá děcka,</span>
+        <span class="v-narrator">dusila se vztekem, jejich hlasy k ní doléhaly a zase se ztrácely v křiku lidí před ní. Několikrát je zahlédla na korbách projíždějících aut, se vztyčenými zbraněmi připomínali hlavu Medúzy se spletitými vlasy z hadů.</span>
+        <span class="v-fid">Nasupená, rozlícená Medúza, vražednice se zlověstnou, ožralou hubou sprosté lůzy.</span>
+        <span class="v-direct">Podívej se na ně, a zemřeš. Zkameníš, nebo tě zastřelí.</span>
+        <span class="v-narrator">Nenáviděla je,</span>
+        <span class="v-fid">ale to bylo všechno, co mohla. Jen nenávidět.</span>
+      </p>
+    </div>
+
+    <div class="prose-col">
+      <p>
+        Všimněte si té choreografie. První věta stojí v <strong>přítomném čase</strong> (<em>Bůh neví, kam ji teď ženou</em>), ale nese expresivní slovník ponížené Gerty (<em>zuřiví hejsci</em>). Následuje čistý nominální výkřik hrdinky (<em>Taková nedozrálá děcka</em>), který se uprostřed souvětí — jen za čárkou! — zlomí do <strong>minulého času vypravěče</strong> (<em>dusila se vztekem, jejich hlasy k ní doléhaly</em>). Poté vypravěč vybuduje vizuální metaforu Medúzy, Gerta ji v polopřímé řeči strhne do zuřivé nadávky (<em>ožralá huba sprosté lůzy</em>) a najednou — bez uvozovek, bez kurzívy — na vás text vypálí <strong>rozkazovací způsob ve 2. osobě jednotného čísla</strong>: <em>Podívej se na ně, a zemřeš. Zkameníš, nebo tě zastřelí.</em>
+      </p>
+
+      <p>
+        Kdo to říká komu? Přikazuje to Gerta sama sobě, aby sklopila oči k zemi? Varuje mýtus poutníka? Nebo se Gerta v transu obrací přímo na čtenáře a vtahuje ho do kolony na štěrkovou silnici? Platí <strong>všechny tři možnosti současně</strong>. Právě v téhle nerozhodnutelnosti spočívá ono vícerozměrné čtení.
+      </p>
+    </div>
+
+    <!-- TROJJAZYČNÉ SROVNÁNÍ 1 -->
+    <div class="tri-grid-wrapper">
+      <div class="tri-title">Komparativní sonda #1 • Jak si s „Medúzou“ poradily překlady?</div>
+      <div class="tri-grid">
+        <div class="lang-card cz">
+          <div class="lang-header">
+            <span>Český originál (Tučková)</span>
+            <span class="badge badge-orig">Změna času + 2. os.</span>
+          </div>
+          <div class="lang-quote">
+            „Bůh totiž <mark>neví, kam ji teď ženou</mark>, to ví jen ti zuřiví hejsci, a nakonec možná že ani oni ne. Taková nedozrálá děcka, <mark>dusila se vztekem</mark>, jejich hlasy k ní doléhaly… […] Nasupená, rozlícená Medúza, vražednice se zlověstnou, ožralou hubou sprosté lůzy. <mark>Podívej se na ně, a zemřeš. Zkameníš, nebo tě zastřelí.</mark>“
+          </div>
+          <p class="lang-note">
+            <strong>Kouzlo originálu:</strong> Závratný střih mezi přítomným časem pochodu (<em>ženou</em>), minulým časem popisu (<em>dusila se</em>) a budoucím časem varovného imperativu (<em>Podívej se… a zemřeš</em>).
+          </p>
+        </div>
+
+        <div class="lang-card en">
+          <div class="lang-header">
+            <span>Angličtina (V. Firkusny)</span>
+            <span class="badge badge-softened">Uhlazeno v čase</span>
+          </div>
+          <div class="lang-quote">
+            “Because God <mark>had no idea where they were driving her</mark>; only those crazed schoolboys knew, and maybe in the end, not even they. Those harebrained brats—<mark>she choked with rage</mark>… […] A seething, raging Medusa, a murderess with the sinister, drunken maw of vulgar riffraff. <mark>Look upon them and you would die. You would turn to stone, or they would shoot you.</mark>”
+          </div>
+          <p class="lang-note">
+            <strong>Posun v ENG:</strong> Anglická <em>sequence of tenses</em> nesnese tak divoké skákání časů — překladatelka vše zarovnala do préterita a ostré <em>zemřeš</em> změkčila kondicionálem (<em>you would die</em>). Text je uhlazenější, ale méně tělesný.
+          </p>
+        </div>
+
+        <div class="lang-card pl">
+          <div class="lang-header">
+            <span>Polština (J. Różewicz)</span>
+            <span class="badge badge-amplified">Přiostřeno do přítomnosti</span>
+          </div>
+          <div class="lang-quote">
+            „Bo Bóg <mark>nie ma pojęcia, dokąd ją teraz pędzą</mark>; tylko oni wiedzą, te rozwścieczone szczeniaki, choć i to nie jest pewne. To jeszcze niemal dzieci, zaślepione gniewem smarkacze; ich głosy <mark>dobiegają ją</mark> czasem… […] <mark>Nie patrz na nich, bo zginiesz. Zmienisz się w kamień albo cię zastrzelą.</mark>”
+          </div>
+          <p class="lang-note">
+            <strong>Posun v POL:</strong> Julia Różewicz šla opačným směrem! Vypustila autorskou vsuvku <em>dusila se vztekem</em>, udržela celý odstavec v tepajícím prézentu a příkaz otočila do záporu (<em>Nie patrz na nich, bo zginiesz!</em>), čímž naléhavost ještě vyostřila.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h2>2. Spiritismus syntaxe</h2>
+
+      <p>
+        Ještě radikálnější důkaz, jak Tučková ohýbá českou větu, najdeme v závěru třinácté kapitoly první části. Těhotná Gerta sedí v mrazu na hřbitově u náhrobku své české maminky Barbory Ručkové. Zašeptá do ticha: <em>„Já to dítě nemůžu milovat.“</em> A pak přijde odstavec:
+      </p>
+    </div>
+
+    <!-- X-RAY 2: HROB MATKY -->
+    <div class="xray-panel">
+      <div class="xray-header">
+        <span>Rentgen textu #2 • Část 1, kap. XIII (U hrobu matky)</span>
+        <span>Plynulá metamorfóza ze 3. do 2. osoby</span>
+      </div>
+      <div class="legend">
+        <span class="legend-item v-narrator">Er-forma vypravěče</span>
+        <span class="legend-item v-fid">Nepřímá řeč (spojky „že“ a „ať“)</span>
+        <span class="legend-item v-ghost">Zhmotněný hlas mrtvé matky (vokativ + 2. os. bez uvozovek)</span>
+      </div>
+      <p class="xray-quote">
+        <span class="v-narrator">Gerta věděla, co by jí řekla.</span>
+        <span class="v-fid">Že Bůh věděl, proč jí to dítě seslal. Ať se netrápí, ať se odevzdá do jeho rukou. A že každý život si zaslouží lásku. A že láska matky k dítěti je svatá a povinná.</span>
+        <span class="v-ghost">A přirozená, Gerto, na to nezapomeň. Až ho poprvé vezmeš do náruče, bezmocné a odkázané jen na tebe, poznáš něco, co jsi ještě nikdy necítila. Zaplaví tě to a smete, a nebudeš mít žádné pochyby.</span>
+      </p>
+    </div>
+
+    <div class="prose-col">
+      <p>
+        Vidíte ten šev? Neexistuje. Pět vět po sobě ukázněně visí na podřadicích spojkách nepřímé řeči (<em>věděla, co by jí řekla: že… ať… a že… a že láska matky k dítěti je svatá a povinná</em>). Přídavné jméno <em>A přirozená</em> se ještě tváří, že gramaticky rozvíjí předchozí větu ve 3. osobě (<em>povinná — a přirozená</em>), jenže uprostřed téhož dechu se z přívlastku vyklube vokativ <strong>„Gerto, na to nezapomeň“</strong> a mrtvá matka z oválné fotografie na náhrobku náhle mluví přímo z papíru v přímé řeči.
+      </p>
+
+      <p>
+        Stejný šok nastane už v Prologu na matčině pohřbu, kde Gerta sleduje pokryteckého otce v uniformě. Když porovnáme obě místa napříč třemi jazyky, odhalíme fascinující věc: <strong>anglická redakce se téhle naratologické závrati zalekla a obehnala ji kurzívou</strong>, zatímco čeština a polština nechávají čtenáře balancovat nad propastí bez zábradlí.
+      </p>
+    </div>
+
+    <!-- TROJJAZYČNÉ SROVNÁNÍ 2 -->
+    <div class="tri-grid-wrapper">
+      <div class="tri-title">Komparativní sonda #2 • Záchranné zábradlí kurzívy vs. čistá sugesce</div>
+      <div class="tri-grid">
+        <div class="lang-card cz">
+          <div class="lang-header">
+            <span>Český originál</span>
+            <span class="badge badge-orig">Bez grafického předělu</span>
+          </div>
+          <div class="lang-quote">
+            1) „…sledovat, jak matčina rakev mizí pod hroudami hlíny. <mark>Neházejte ji tam, zastavte to! chtělo se Gertě křičet</mark>, ale Friedrich její gesto zadržel. […] <mark>Friedrich také nebrečí?</mark>“<br><br>
+            2) „…láska matky k dítěti je svatá a povinná. <mark>A přirozená, Gerto, na to nezapomeň.</mark> Až ho poprvé vezmeš do náruče…“
+          </div>
+          <p class="lang-note">
+            Žádná kurzíva, žádné uvozovky, žádná pomlčka. Čtenář zakusí halucinaci dřív, než jeho zrak stačí zaregistrovat změnu mluvčího.
+          </p>
+        </div>
+
+        <div class="lang-card en">
+          <div class="lang-header">
+            <span>Angličtina (V. Firkusny)</span>
+            <span class="badge badge-softened">Oslabeno kurzívou</span>
+          </div>
+          <div class="lang-quote">
+            1) “…watching her mother’s coffin disappear under clods of dirt. <mark><em>Stop!</em></mark> Gerta wanted to cry out, but Friedrich held her back. […] <mark>Was Friedrich not crying either?</mark>”<br><br>
+            2) “…a mother’s love for her child was a sacred duty. <mark><em>And a natural one, Gerta, don’t you forget.</em></mark> <em>The first time you hold that bundle…</em>”
+          </div>
+          <p class="lang-note">
+            Anglické vydání nasazuje <em>kurzívu</em> jako náhradní uvozovky. Čtenář okamžitě očima vidí „pozor, teď začíná citát v hlavě“, čímž mizí ten magický okamžik nejistoty.
+          </p>
+        </div>
+
+        <div class="lang-card pl">
+          <div class="lang-header">
+            <span>Polština (J. Różewicz)</span>
+            <span class="badge badge-amplified">Věrné splynutí hlasů</span>
+          </div>
+          <div class="lang-quote">
+            1) „…patrzeć, jak trumna znika pod garściami ziemi. <mark>Nie zasypujcie jej, przestańcie! –</mark> miała ochotę krzyczeć… […] <mark>On też nie płacze?</mark>”<br><br>
+            2) „Że miłość matki do dziecka jest święta. Obowiązkowa. <mark>Poza tym, Gerto, nie zapominaj</mark>, że taka miłość jest czymś naturalnym.“
+          </div>
+          <p class="lang-note">
+            V první ukázce si polština sice vypomohla pomlčkou, ale zachovala přítomný čas (<em>On też nie płacze?</em>) a u hrobu už nechala hlas mrtvé matky prolnout textem zcela bez kurzívy!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h2>3. Hádanka nové kapitoly: Technika slepé kamery a zpožděné identifikace</h2>
+
+      <p>
+         Druhý postup, který na čtenáře působí téměř hypnoticky, přichází na švech kapitol. Otočíte stránku, začne nová římská číslice a vy čtete jeden, dva, tři odstavce. Někdo přemítá, vzpomíná nebo pozoruje svět, slovesa jsou ve 3. osobě (v češtině a polštině navíc díky nevyjádřenému podmětu vidíte jen koncovky <em>-l</em> nebo <em>-la</em>!), ale <strong>vy netušíte, kdo to je</strong>.
+      </p>
+
+      <p>
+        Naratologie tomu říká <strong>variabilní vnitřní fokalizace s odloženou identifikací subjektu</strong> (spojená s technikou ostrého filmového střihu <em>in medias res</em>). Proč to Tučková dělá? Protože nám nechce postavu nejprve „představit“ nálepkou (<em>nyní promluví nacistický bratr / komunistický funkcionář / zhrzená matka</em>). Chce, abychom nejprve <strong>dýchali jejíma plícemi</strong> zevnitř — a teprve ve chvíli, kdy už s jejím vnímáním souzníme (nebo nás děsí), nám strhne pásku z očí:
+      </p>
+
+      <ul>
+        <li><strong>Část 2, kap. XXIII:</strong> Celý dlouhý první odstavec sledujeme znechucené pohrdání ženami, které na poli u Perné „pohřbily hrdost“ a dřou za kus žvance. Myslíme si, že se zhroutila Gerta? Ne — až první slovo druhého odstavce odhalí: <em>„Ula už nemohla dál.“</em></li>
+        <li><strong>Část 3, kap. V:</strong> Tři hutné odstavce sledujeme muže, který se probírá tajnými archivy Národní bezpečnosti o pochodu smrti (<em>„Nevěděl to, ale mohl si to zjistit. V jeho postavení to šlo.“</em>). Estébák? Historik? Až na samém konci třetího odstavce sepne pojistka: <em>„Karel osobně přepočítal jejich potvrzení: 1226.“</em></li>
+        <li><strong>Část 4, kap. V:</strong> Celou úvodní pasáž umírá na lůžku jakýsi muž a chrčí své ženě do ucha poslední zpověď (<em>„Vzpomněl si na to už dávno před smrtí…“</em>). Umírá starý Schnirch? Karel? Hubert Šenk? Teprve postupně skládáme střepy z Volyně a Českého Malína, než se vynoří jméno Gerty a bratra <strong>Friedricha</strong> po třiatřiceti letech amnézie.</li>
+      </ul>
+
+      <p>
+        Vůbec nejrafinovaněji ale tahle past sklapne hned dvakrát v 1. a 3. části — a právě tady je nejlépe vidět, jak moc čeština těží ze svého nulového podmětu a jak překladatelky občas nevydržely nervy a <strong>vyzradily pointu předčasně.</strong>
+      </p>
+    </div>
+
+    <!-- TROJJAZYČNÉ SROVNÁNÍ 3: MATKA BARBORA V KAP. VI -->
+    <div class="tri-grid-wrapper">
+      <div class="tri-title">Komparativní sonda #3 • Část 1, kap. VI: Kde překladatelky „propálily“ hádanku?</div>
+      <div class="tri-grid">
+        <div class="lang-card cz">
+          <div class="lang-header">
+            <span>Český originál</span>
+            <span class="badge badge-orig">Čistý klam podmětu</span>
+          </div>
+          <div class="lang-quote">
+            „Ještě to neprokoukla, ještě v ní žije kus dítěte. S jakými starostmi přichází domů, s čím si láme hlavu, <mark>musela se tomu kolikrát od srdce smát</mark>. Snažila se oddálit Gertin střet s realitou, jak jen to šlo. […]<br><br>
+            Nebýval vždycky takový. Když si ho brala… <mark>Ji, Barboru Ručkovou</mark>, dceru sedláka, nikdy nenapadlo…“
+          </div>
+          <p class="lang-note">
+            <strong>Geniální trik češtiny:</strong> V 1. větě čtenář čeká, že „ona“ je Gerta. Ve 2. větě se podmět <em>bez jediného jména</em> přepne na pozorovatelku (<em>musela se tomu smát</em>). Že jsme v hlavě matky Barbory, zjistíme až o několik vět dál!
+          </p>
+        </div>
+
+        <div class="lang-card en">
+          <div class="lang-header">
+            <span>Angličtina (V. Firkusny)</span>
+            <span class="badge badge-softened">Pointa vyzrazena ve 2. větě</span>
+          </div>
+          <div class="lang-quote">
+            “She hadn’t quite figured it out yet; there was still something childlike about her. The concerns she would bring home, the worries on her mind—a few times <mark>Gerta’s mother</mark> had genuinely had to laugh. […]<br><br>
+            He hadn’t always been that way. […] <mark>She, Barbora Ručková</mark>, a farmer’s daughter…”
+          </div>
+          <p class="lang-note">
+            Protože anglické <em>she</em> ve 2. větě by odkazovalo na Gertu, překladatelka musela doplnit <em>Gerta’s mother</em> hned na třetím řádku — a zpožděnou identifikaci tím zrušila. Krásně však zachovala zdvojení <em>She, Barbora Ručková</em>.
+          </p>
+        </div>
+
+        <div class="lang-card pl">
+          <div class="lang-header">
+            <span>Polština (J. Różewicz)</span>
+            <span class="badge badge-softened">Doplněna obě jména</span>
+          </div>
+          <div class="lang-quote">
+            „Nie zorientowała się, tyle jeszcze było w niej z dziecka. Problemy, które przynosiła do domu, jej młodzieńcze troski wiele razy szczerze bawiły <mark>Barborę</mark>. […]<br><br>
+            <mark>Friedrich</mark> nie zawsze taki był. […] <mark>Barbora Ručková</mark>, córka chłopa, nigdy nie wpadłaby na to…”
+          </div>
+          <p class="lang-note">
+            Ačkoliv polština také nevyjadřuje podmět, překladatelka tu čtenáři umetla cestičku: hned ve 2. větě prozradila <em>Barborę</em>, ve 2. odstavci dosadila <em>Friedrich</em> a vypustila zájmenné zdvojení (<em>Ji, Barboru</em>).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h3>Filmový „match-cut“ a záhadné zdvojení „Ona, Jana Rozsývalová“</h3>
+
+      <p>
+        Vrcholným číslem téže techniky je přechod mezi kapitolami XVII a XVIII ve třetí části. V kapitole XVII se dozvídáme zdrcující zprávu z roku 1944: matka plavovlasé kamarádky Janinky Hornové vmete těhotné Gertě do tváře, že <strong>Janinka den po náletu zemřela</strong>. O mnoho let později odchází stárnoucí Gerta s Barborou z výstavy Kamila Lhotáka v Domě umění a v šatně míjí jakousi cizí <em>„černovlasou dámu s vytupírovaným drdolem“</em> v drahém kožichu.
+      </p>
+
+      <p>
+        Kapitola XVII končí. Začíná kapitola XVIII: <em>„Zdálo se jí to, nebo to byla ona? Možná se jí to zdálo, jako ostatně pokolikáté. Možná na ni zase přicházejí můry a vidiny. […] Ona, Jana Rozsývalová, už to zná, jen nikdy nepozná ten okamžik, kdy se skutečnost zlomí do přeludu.“</em>
+      </p>
+
+      <p>
+        To je čistý kinematografický <strong>match-cut</strong>: kamera opustí oči Gerty a v tomtéž zlomku vteřiny hledí z očí ženy v kožichu zpátky na Gertu! A i když nám vypravěč nabídne jméno <em>Jana Rozsývalová</em>, háček se zatne ještě hlouběji — my přece žádnou Rozsývalovou neznáme! Teprve o odstavec níž se čtenáři rozsvítí mrazivá pravda: matka kdysi Gertě lhala a tahle psychicky zlomená, nacisty vykuchaná manželka komunistického primáře v černém drdolu je „mrtvá“ <strong>Janinka</strong>.
+      </p>
+
+      <p>
+        Všimněte si přitom onoho podivuhodného syntaktického obratu, který Tučková používá jako svůj autorský podpis napříč celým románem: <strong>„Ji, Barboru Ručkovou…“</strong>, <strong>„Ona, Gerta Schnirch…“</strong>, <strong>„Ona, Jana Rozsývalová…“</strong>, <strong>„Ona, Hermína, si totiž nestěžuje…“</strong>, <strong>„V tom zmatku posledních válečných dní se ztratil, on, Friedrich Schnirch…“</strong>. Proč to zdvojení zájmena a vlastního jména? V běžné <em>er-formě</em> stačí napsat „Jana Rozsývalová už to zná“. Ve vnitřním monologu by zaznělo „Já už to znám“. Spojením <em>Ona, Jana Rozsývalová</em> vzniká <strong>dvojitá expozice</strong>: slyšíme postavu, jak si v hlavě nahlas uvědomuje svou vlastní identitu a společenskou roli („já, Jana Rozsývalová“), ale přitom ji současně vidíme z odstupu třetí osoby jako figuru na šachovnici dějin.
+      </p>
+
+      <h2>4. Zaklínací herbář a dvojjazyčný mozek</h2>
+
+      <p>
+        Kdyby celá kniha běžela v jediném rytmu polopřímé řeči, čtenář by si na něj po padesáti stranách zvykl a zautomatizoval ho. Tučková proto naratologickou optiku ohýbá podle psychického stavu té postavy, v jejíž hlavě zrovna sedí:
+      </p>
+
+      <ol>
+        <li>
+          <strong> delirantní herbář a rozkazovací infinitivy (Část 1, kap. XII):</strong> Když se zoufalá Gerta pokouší vyvolat potrat odvarem z pelyňku a jedovatého tisu, zmizí klasická vyprávěcí souvětí. Text se změní v trhaný, bezslovesný botanický atlas zkřížený s receptem od keťasky a úzkostným tepem nad bublající plotnou.
+        </li>
+        <li>
+          <strong>Makaronický česko-německý proud vědomí (Část 3, kap. XIX):</strong> Když fokalizaci převezme přítelkyně Johanna Polivka, která odmítá v poválečném Brně zapřít své němectví, začne se samotná česká <em>er-forma</em> lámat uprostřed vět do nepřeložené němčiny kombinované s obecnou češtinou (<em>před svýma dětma, že alles ist in bester Ordnung</em>). Vypravěč nepřekládá — vypravěč <em>myslí</em> dvojjazyčnou brněnskou hlavou Johanny.
+        </li>
+      </ol>
+    </div>
+
+    <!-- TROJJAZYČNÉ SROVNÁNÍ 4: BYLINNÉ ZAKLÍNÁNÍ & MAKARONISMY -->
+    <div class="tri-grid-wrapper">
+      <div class="tri-title">Komparativní sonda #4 • Zaklínací infinitivy (I/XII) a dvojjazyčné myšlení (III/XIX)</div>
+      <div class="tri-grid">
+        <div class="lang-card cz">
+          <div class="lang-header">
+            <span>Český originál</span>
+            <span class="badge badge-orig">Infinitiv + bilingvní šev</span>
+          </div>
+          <div class="lang-quote">
+            <strong>I/XII:</strong> „Tis červený. Kolik je padesát gramů jehličí? […] A kořen slézu pokapaný dvaceti kapkami citrónové šťávy, <mark>zavádět na noc, dovnitř, do těla</mark>, než přijde krvácení, než se lůno vyčistí. <mark>A nebát se křečí, nebát se závratí.</mark> Co se mohlo stát, že toho <mark>skřeta</mark> nevypudila?“<br><br>
+            <strong>III/XIX:</strong> „Nedokázala by to snášet sama a předstírat <mark>před svýma dětma, že <em>alles ist in bester Ordnung</em></mark>. […] <mark><em>Ihre Kinder sind Deutsche, da kann man nichts machen.</em></mark> Nemohla jim namlouvat, že nejsou.“
+          </div>
+          <p class="lang-note">
+            Infinitivy (<em>zavádět, nebát se</em>) visí v bezčasí mezi návodem a hypnotickým sebeuklidňováním. U Johanny pak německý prézens <em>sind</em> přímo proráží český kondicionál!
+          </p>
+        </div>
+
+        <div class="lang-card en">
+          <div class="lang-header">
+            <span>Angličtina (V. Firkusny)</span>
+            <span class="badge badge-softened">Vysvětlující překlad</span>
+          </div>
+          <div class="lang-quote">
+            <strong>I/XII:</strong> “European yew. How much is fifty grams of needles? […] a mallow root drizzled with twenty drops of lemon juice <mark>inserted into one’s body</mark>… <mark>Don’t fear the cramps; don’t fear the nausea.</mark> […] Why hadn’t she succeeded in evicting this <mark>goblin</mark>?”<br><br>
+            <strong>III/XIX:</strong> “…nor could she pretend in front of her children <mark>that everything was in perfect order</mark>. […] <mark><em>Ihre Kinder waren Deutsche,</em> her children were German</mark>, plain and simple…”
+          </div>
+          <p class="lang-note">
+            Angličtina nemá rozkazovací infinitiv, a tak jej musí rozlomit na trpný rod a přímý imperativ. A u Johanny překladatelka němčinu buď přeložila, nebo zdvojila anglickou vysvětlivkou a převedla <em>sind</em> na minulé <em>waren</em>!
+          </p>
+        </div>
+
+        <div class="lang-card pl">
+          <div class="lang-header">
+            <span>Polština (J. Różewicz)</span>
+            <span class="badge badge-amplified">Syrová tělesnost</span>
+          </div>
+          <div class="lang-quote">
+            <strong>I/XII:</strong> „Cis pospolity. Pięćdziesiąt gramów igliwia. […] <mark>Pić. Przez tydzień.</mark> […] Do tego <mark>skrapiać</mark> korzeń dzikiej malwy… i <mark>wkładać go do samego końca</mark>… <mark>Nie bać się skurczów, nie martwić zawrotami głowy.</mark> Co poszło nie tak, że nie udało jej się wyprzeć tego <mark>pędraka</mark> z łona?”<br><br>
+            <strong>III/XIX:</strong> „Nie potrafiłaby udawać… <mark>że <em>alles ist in bester Ordnung</em></mark>. […] <mark><em>Ihre Kinder sind Deutsche, da kann man nichts machen</em></mark>. Nie mogła zaprzeczyć.”
+          </div>
+          <p class="lang-note">
+            Polština tu exceluje: slovanské infinitivy (<em>Pić… skrapiać… Nie bać się</em>) tepou jako zaklínadlo, místo pohádkového „skřeta/goblina“ volí biologicky mrazivé <em>pędrak</em> (ponrava/larva!) a německé věty nechává bez překladatelských berliček.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h2>5. Finále: Když se i čistá ich-forma rozlomí na tři kusy</h2>
+
+      <p>
+        Možná si řeknete: „Dobře, takhle si Tučková hraje s <em>er-formou</em>, ale když v několika kapitolách a v celé závěrečné páté části (<em>Sólo pro Barboru</em>) přepne vyprávění do mluvené <strong>ich-formy</strong> Gertiny dcery Barbory, tam už přece drží klasický monolog v 1. osobě!“
+      </p>
+
+      <p>
+        Omyl. Právě v <em>Sólu pro Barboru</em> provede Tučková svůj poslední, dechberoucí trik. Barbora sedí u nemocničního lůžka své matky, která leží v kómatu, a vypráví <em>nám</em> (čtenářům) v 1. osobě o tom, co <em>jí</em> (matce, tedy ve 3. osobě) u postele povídala o nevěře svého muže Járy. A najednou se jí uprostřed věty v ústech vzpříčí nevinná hovorová vycpávka <strong>„ale to víš“</strong> — a způsobí okamžitý zkrat mezi třemi gramatickými osobami!
+      </p>
+    </div>
+
+    <!-- TROJJAZYČNÉ SROVNÁNÍ 5: SÓLO PRO BARBORU -->
+    <div class="tri-grid-wrapper">
+      <div class="tri-title">Komparativní sonda #5 • Část 5 (Sólo pro Barboru): Zkrat mezi 1., 2. a 3. osobou na jediném slově</div>
+      <div class="tri-grid">
+        <div class="lang-card cz">
+          <div class="lang-header">
+            <span>Český originál</span>
+            <span class="badge badge-orig">Virtuózní pivot „to víš“</span>
+          </div>
+          <div class="lang-quote">
+            „Řekla jsem <mark>jí</mark>, jak jsem se to dozvěděla. […] <mark>A mami, on to přiznal!</mark> […] Říkal, že jsem ho odstavila kvůli dospělému děcku, a to se, <mark>mami</mark>, přece nedělá… […] Prej to ukončil hned, jak jsem to zjistila, <mark>ale to víš</mark>, než z člověka spadne ta tíseň, co ho nutí šmátrat po kapsách… <mark>Vlastně nevíš. Vždyť co si pamatuju, tak máma chlapa neměla, takže jak by mohla vědět</mark>, jaké to je ztrácet někoho, koho člověk strašně miluje.“
+          </div>
+          <p class="lang-note">
+            Sledujte ten oblouk v jediném odstavci: 3. osoba (<em>Řekla jsem jí</em>) → přímé oslovení matky v kómatu ve 2. osobě (<em>A mami, on to přiznal! … ale to víš</em>) → doslovné procitnutí (<em>Vlastně nevíš</em>) → ledový pád zpět do 3. osoby (<em>tak máma chlapa neměla, jak by mohla vědět</em>)!
+          </p>
+        </div>
+
+        <div class="lang-card en">
+          <div class="lang-header">
+            <span>Angličtina (V. Firkusny)</span>
+            <span class="badge badge-neutral">Rozlomeno odstavcem</span>
+          </div>
+          <div class="lang-quote">
+            “I told <mark>her</mark> how I’d found out about it. […] <mark>And, Mom, he admitted it!</mark> […] and, <mark>Mom</mark>, one just doesn’t do that. […] He said he broke it off as soon as I found out, <mark>but—you know—</mark>it takes a while before you can shake off that uneasiness…<br><br>
+            <mark>But, come to think of it, she wouldn’t know.</mark> Because for as long as I can remember, Mom didn’t have a man…”
+          </div>
+          <p class="lang-note">
+            Anglické <em>you know</em> nefunguje jako plnohodnotné slovesné oslovení 2. osoby tak těsně jako české <em>to víš / vlastně nevíš</em>. Překladatelka proto musela odstavec roztrhnout vedví a rovnou skočit do 3. osoby (<em>she wouldn’t know</em>).
+          </p>
+        </div>
+
+        <div class="lang-card pl">
+          <div class="lang-header">
+            <span>Polština (J. Różewicz)</span>
+            <span class="badge badge-amplified">Prodloužená konfrontace</span>
+          </div>
+          <div class="lang-quote">
+            „Opowiedziałam <mark>jej</mark> wszystko. […] A on się przyznał. Od razu. […] <mark>Wiesz, jak to jest, mamo. Nie, właściwie to nie wiesz. Prawie zawsze byłaś sama, skąd miałabyś wiedzieć</mark>, jak to jest tracić kogoś, kogo się bardzo kocha. […] W czasie gdy nie obchodziło <mark>cię</mark> nic poza przeprosinami… Pamiętam, że… poczułam do <mark>mamy</mark> tak głęboką nienawiść…”
+          </div>
+          <p class="lang-note">
+            Polština nejprve vynechala oslovení <em>mami</em> u nevěry, aby veškerou energii soustředila do rány <em>Wiesz, jak to jest, mamo. Nie, właściwie to nie wiesz</em> — a pak matku ještě tři věty drží v obžalobné 2. osobě (<em>byłaś sama… nie obchodziło cię</em>), než ji zpraží návratem do 3. osoby!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose-col">
+      <h2>Shrnutí: Jak pojmenovat nepopsatelné</h2>
+    </div>
+
+    <table class="concept-table">
+      <thead>
+        <tr>
+          <th>Stylistický / naratologický postup</th>
+          <th>Co dělá s textem na papíře</th>
+          <th>Co dělá s myslí čtenáře („magický efekt“)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Polopřímá řeč bez uvozovek</strong><br>(<em>Free indirect discourse / Mowa pozornie zależna</em>)</td>
+          <td> Gramaticky drží 3. osobu, ale přebírá deiktika (<em>teď, tady</em>), tázací a zvolací intonaci i expresivní slovník postavy (<em>zuřiví hejsci, skřet, pasibrzuch</em>).</td>
+          <td>Maže hranici mezi objektivní pravdou a subjektivní bolestí; slyšíme vypravěče i hrdinku v dokonalém dvojhlasu.</td>
+        </tr>
+        <tr>
+          <td><strong>Neznačená vnitřní apostrofa a přímá řeč</strong></td>
+          <td>Uprostřed souvětí v <em>er-formě</em> bez uvozovek náhle probleskne 1. nebo 2. osoba a přítomný či budoucí čas (<em>Podívej se na ně, a zemřeš</em>; <em>Gerto, na to nezapomeň</em>).</td>
+          <td>Vyvolává smyslový šok a zpřítomnění — mrtví mluví uprostřed myšlenek živých, čtenář je přímo osloven z nitra scény.</td>
+        </tr>
+        <tr>
+          <td><strong>Zájmenně-jmenné zdvojení subjektu</strong></td>
+          <td>Konstrukce typu <em>Ona, Gerta Schnirch</em> / <em>Ji, Barboru Ručkovou</em> / <em>Ona, Jana Rozsývalová</em> / <em>On, Friedrich Schnirch</em>.</td>
+          <td>Stereoskopické vidění: vidíme člověka zvenčí jako aktéra dějin a zároveň slyšíme, jak sám sebe bolestně definuje zevnitř.</td>
+        </tr>
+        <tr>
+          <td><strong>Variabilní fokalizace se zpožděnou identifikací</strong></td>
+          <td>Nová kapitola začíná <em>in medias res</em> v proudu vědomí neznámé postavy; jméno nositele optiky padne až po několika odstavcích.</td>
+          <td>Nutí čtenáře k detektivní rekonstrukci a k empatii <em>dříve</em>, než stihne postavu odsoudit podle její nálepky (matka, nacista, funkcionář).</td>
+        </tr>
+        <tr>
+          <td><strong>Imploze <em>ich-formy</em> do <em>du-formy</em></strong></td>
+          <td>Vypravěčka v 1. osobě (<em>Sólo pro Barboru</em>) přeskakuje na jediném slovním spoji (<em>to víš → vlastně nevíš → máma neměla</em>) mezi mluvením <em>o</em> matce a mluvením <em>k</em> matce.</td>
+          <td>Zachycuje syrovou rozpolcenost lásky a nenávisti dcery nad komatózním tělem matky způsobem, jaký by čistá <em>ich-forma</em> nikdy nedokázala.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="prose-col">
+      <p>
+        Krása českého jazyka — s jeho volným slovosledem, nulovým podmětem, tvárnými infinitivy a schopností na pětníku přepnout slovesný vid i osobu — se v rukou Kateřiny Tučkové mění v dokonalý hudební nástroj. Když příště zabloudíte v jejím odstavci a na vteřinu nebudete vědět, čí hlas právě zní ve vaší vlastní hlavě, nelekejte se. Neztratili jste se v textu. To jen literatura konečně přestala předstírat, že lidská duše má kolem sebe uvozovky.
+      </p>
+    </div>
+
+    <footer>
+      Citace podle vydání: Kateřina Tučková, <em>Vyhnání Gerty Schnirch</em> (Host, 2009) • <em>Gerta</em>, překl. Véronique Firkusny (Amazon Crossing, 2021) • <em>Wypędzenie Gerty Schnirch</em>, překl. Julia Różewicz (Wydawnictwo Afera, 2019).
+      <br>
+      
+    </footer>
+  </main>
+
+</body>
+</html>
